@@ -18,7 +18,7 @@ export default function App() {
   const touchYRef = useRef(null);
 
   const [loadProgress, setLoadProgress] = useState(8);
-  const [loadStatus, setLoadStatus] = useState('Preparing headquarters architecture…');
+  const [loadStatus, setLoadStatus] = useState('Preparing the Ivirral experience…');
   const [ready, setReady] = useState(false);
   const [webglError, setWebglError] = useState(null);
 
@@ -227,7 +227,7 @@ export default function App() {
         <div className="webgl-fallback" role="alert">
           <h1>{BRAND.fullName}</h1>
           <p>
-            Our continuous 3D headquarters requires hardware-accelerated WebGL. {webglError}
+            This interactive 3D experience needs hardware-accelerated WebGL in your browser. {webglError}
           </p>
           <a className="hud-btn hud-btn-primary" href={`mailto:${BRAND.email}`}>
             Contact {BRAND.email}
