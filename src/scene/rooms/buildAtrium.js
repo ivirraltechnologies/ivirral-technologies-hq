@@ -25,39 +25,72 @@ export function buildAtrium(forge, screens) {
   const ceilingMat = forge.get('warmPlasterCeiling');
   const concrete = forge.get('concreteWall');
 
-  // --- EXTERIOR ARRIVAL PLAZA (z: +20 -> +2) ---
-  addBox(group, 34, 0.4, 18.5, plazaStone, 0, -0.2, 11.2, true);
-  // Central travertine arrival promenade carpet
-  addBox(group, 7.6, 0.04, 16, travertine, 0, 0.015, 10, true);
-  // Subtle bronze edge trims along walkway
-  addBox(group, 0.12, 0.05, 16, bronze, -3.86, 0.02, 10, false);
-  addBox(group, 0.12, 0.05, 16, bronze, 3.86, 0.02, 10, false);
+  // --- EXTENDED EXTERIOR CAMPUS FORECOURT & INFRASTRUCTURE (z: +2 -> +58, x: -44 -> +44) ---
+  // Main architectural travertine & plaza deck
+  addBox(group, 88, 0.4, 34.5, plazaStone, 0, -0.2, 19.25, true);
+  // Dark-basalt arrival driveway & drop-off loop (z: +36 -> +56)
+  const basaltMat = new THREE.MeshStandardMaterial({ color: '#1b2029', roughness: 0.72, metalness: 0.08 });
+  addBox(group, 92, 0.36, 20.0, basaltMat, 0, -0.24, 46.0, true);
+  // Limestone curb borders & crisp arrival lane inlays
+  addBox(group, 88, 0.14, 0.45, travertine, 0, -0.02, 36.2, true);
+  addBox(group, 88, 0.14, 0.45, travertine, 0, -0.02, 55.8, true);
+  [-24, -12, 0, 12, 24].forEach((lx) => {
+    addBox(group, 4.2, 0.02, 0.12, travertine, lx, -0.05, 46.0, false);
+  });
 
-  // Flanking calm reflecting water basins
-  [-8.2, 8.2].forEach((bx) => {
-    addBox(group, 7.2, 0.26, 12.6, concrete, bx, 0.11, 9.6, true);
-    const basinWater = new THREE.Mesh(new THREE.PlaneGeometry(6.6, 12.0), water);
+  // Central travertine arrival promenade carpet leading into glass doors
+  addBox(group, 8.2, 0.04, 34.0, travertine, 0, 0.015, 19.0, true);
+  addBox(group, 0.12, 0.05, 34.0, bronze, -4.16, 0.02, 19.0, false);
+  addBox(group, 0.12, 0.05, 34.0, bronze, 4.16, 0.02, 19.0, false);
+
+  // Extended symmetrical reflecting water pools (z: +4 -> +24, x = ±8.6)
+  [-8.6, 8.6].forEach((bx) => {
+    addBox(group, 7.6, 0.26, 20.4, concrete, bx, 0.11, 14.0, true);
+    const basinWater = new THREE.Mesh(new THREE.PlaneGeometry(7.0, 19.8), water);
     basinWater.rotation.x = -Math.PI / 2;
-    basinWater.position.set(bx, 0.22, 9.6);
+    basinWater.position.set(bx, 0.22, 14.0);
     group.add(basinWater);
-    // Warm submerged uplight strips
-    addBox(group, 0.08, 0.04, 10.6, warmCove, bx - (bx < 0 ? -3.05 : 3.05), 0.19, 9.6, false);
+    // Floating travertine stepping pads across each pool
+    [9.5, 14.0, 18.5].forEach((pz) => {
+      addBox(group, 2.2, 0.08, 1.35, travertine, bx, 0.22, pz, false);
+    });
+    // Submerged warm uplight strips
+    addBox(group, 0.08, 0.04, 18.4, warmCove, bx - (bx < 0 ? -3.22 : 3.22), 0.19, 14.0, false);
   });
 
-  // Dramatic cantilevered exterior architectural canopy
-  addBox(group, 28, 0.58, 10.5, concrete, 0, 7.2, 5.2, true);
-  addBox(group, 27.6, 0.1, 10.0, walnut, 0, 6.88, 5.2, false);
-  addBox(group, 24.4, 0.05, 0.18, warmCove, 0, 6.84, 9.6, false);
-  // Monumental exterior canopy columns
-  [-11.4, 11.4].forEach((cx) => {
-    addBox(group, 0.72, 7.2, 0.72, travertine, cx, 3.6, 9.6, true);
-    addBox(group, 0.78, 0.14, 0.78, bronze, cx, 0.07, 9.6, false);
+  // Brushed-bronze illuminated pathway bollard lights lining arrival promenade
+  [14, 20, 26, 32, 35.2].forEach((bz) => {
+    [-4.75, 4.75].forEach((bx) => {
+      addBox(group, 0.16, 0.86, 0.16, bronze, bx, 0.43, bz, true);
+      addBox(group, 0.13, 0.12, 0.13, warmCove, bx, 0.82, bz, false);
+    });
   });
 
-  // Exterior Architectural Brand Monolith Sign on plaza left
-  addBox(group, 3.6, 1.55, 0.36, travertine, -5.8, 0.78, 11.8, true);
-  addBox(group, 3.64, 0.06, 0.38, bronze, -5.8, 1.56, 11.8, false);
-  const extSignTex = forge.createSignTexture('IVIRRAL', 'TECHNOLOGIES  ·  HQ', {
+  // Landscaped courtyard lawn planters flanking the wings (clear of central x:-13..+14 sightline)
+  const lawnMat = new THREE.MeshStandardMaterial({ color: '#2b422a', roughness: 0.94, metalness: 0.0 });
+  [-22.5, 22.5].forEach((lx) => {
+    addBox(group, 16.0, 0.32, 22.0, travertine, lx, 0.12, 17.5, true);
+    addBox(group, 15.2, 0.08, 21.2, lawnMat, lx, 0.28, 17.5, true);
+    // Exterior courtyard terrace decking near wing base
+    addBox(group, 14.4, 0.12, 6.4, walnut, lx, 0.32, 8.2, true);
+  });
+
+  // Sculpted exterior campus trees framing the wings (well clear of opening camera sightline)
+  buildArchitecturalTree(group, forge, -17.5, 0.3, 21.0, 1.85, 11);
+  buildArchitecturalTree(group, forge, -26.5, 0.3, 15.0, 2.05, 12);
+  buildArchitecturalTree(group, forge, -24.0, 0.3, 26.0, 1.65, 13);
+  buildArchitecturalTree(group, forge, 17.5, 0.3, 21.5, 1.8, 14);
+  buildArchitecturalTree(group, forge, 26.5, 0.3, 15.0, 2.05, 15);
+  buildArchitecturalTree(group, forge, 24.5, 0.3, 26.0, 1.7, 16);
+
+  // Exterior Campus Entrance Monument Pylon (right plaza edge, angled toward arriving camera)
+  const pylon = new THREE.Group();
+  pylon.position.set(9.8, 0, 27.6);
+  pylon.rotation.y = -0.34;
+  addBox(pylon, 4.4, 2.15, 0.42, travertine, 0, 1.08, 0, true);
+  addBox(pylon, 4.46, 0.07, 0.46, bronze, 0, 2.16, 0, false);
+  addBox(pylon, 4.2, 0.05, 0.08, warmCove, 0, 0.08, 0.22, false);
+  const extSignTex = forge.createSignTexture('IVIRRAL', 'TECHNOLOGIES', {
     width: 1024,
     height: 320,
     color: '#1b1d22',
@@ -67,12 +100,126 @@ export function buildAtrium(forge, screens) {
     accentLine: true,
   });
   const extSign = new THREE.Mesh(
-    new THREE.PlaneGeometry(3.2, 1.0),
+    new THREE.PlaneGeometry(3.85, 1.2),
     new THREE.MeshStandardMaterial({ map: extSignTex, transparent: true, roughness: 0.32, metalness: 0.12 })
   );
-  extSign.position.set(-5.8, 0.84, 11.995);
-  group.add(extSign);
-  group.add(forge.createContactShadow(2.2, 0.6, -5.8, 0, 11.8, 0.62));
+  extSign.position.set(0, 1.16, 0.22);
+  pylon.add(extSign);
+  group.add(pylon);
+  group.add(forge.createContactShadow(2.6, 0.7, 9.8, 0, 27.6, 0.62));
+
+  // Dramatic cantilevered exterior arrival canopy
+  addBox(group, 28, 0.58, 10.5, concrete, 0, 7.2, 5.2, true);
+  addBox(group, 27.6, 0.1, 10.0, walnut, 0, 6.88, 5.2, false);
+  addBox(group, 24.4, 0.05, 0.18, warmCove, 0, 6.84, 9.6, false);
+  [-11.4, 11.4].forEach((cx) => {
+    addBox(group, 0.72, 7.2, 0.72, travertine, cx, 3.6, 9.6, true);
+    addBox(group, 0.78, 0.14, 0.78, bronze, cx, 0.07, 9.6, false);
+  });
+
+  // --- FULL MULTI-STORY CORPORATE BUILDING EXTERIOR (x: -30.5 -> +30.5, y: 0 -> 22.5m) ---
+  // Central Executive Upper Story above Atrium (y: 11.5 -> 19.4m, z: +2.1 -> -16)
+  addBox(group, 25.4, 0.72, 18.8, travertine, 0, 11.86, -6.9, true);
+  addBox(group, 25.8, 0.16, 19.2, bronze, 0, 11.48, -6.9, false);
+  // Warm interior glow slab behind upper glass curtain wall
+  const upperBackingMat = new THREE.MeshStandardMaterial({ color: '#131d2c', roughness: 0.7, metalness: 0.25 });
+  addBox(group, 24.0, 7.2, 17.4, upperBackingMat, 0, 15.8, -7.2, false);
+  // Glowing interior ceiling soffit bars visible through executive level glass
+  [-7.5, -2.5, 2.5, 7.5].forEach((gx) => {
+    addBox(group, 3.2, 0.12, 0.14, warmCove, gx, 18.3, 1.78, false);
+    addBox(group, 3.2, 0.1, 0.14, warmCove, gx, 15.2, 1.78, false);
+  });
+  const upperGlassFront = new THREE.Mesh(new THREE.PlaneGeometry(24.6, 7.2), glass);
+  upperGlassFront.position.set(0, 15.8, 2.08);
+  group.add(upperGlassFront);
+  [-12.2, -8.2, -4.1, 0, 4.1, 8.2, 12.2].forEach((mx) => {
+    addBox(group, 0.24, 7.4, 0.34, titanium, mx, 15.8, 2.1, true);
+  });
+  addBox(group, 25.0, 0.22, 0.32, bronze, 0, 15.8, 2.1, false);
+  // Cantilevered sculptural architectural roof crown (y: 19.4 -> 21.8m)
+  addBox(group, 27.6, 2.25, 20.4, concrete, 0, 20.52, -6.8, true);
+  addBox(group, 28.0, 0.18, 20.8, bronze, 0, 19.42, -6.8, false);
+  addBox(group, 28.0, 0.18, 20.8, bronze, 0, 21.66, -6.8, false);
+  addBox(group, 26.2, 0.08, 0.22, warmCove, 0, 19.34, 3.1, false);
+
+  // Rooftop Illuminated Architectural Crown Signage ("IVIRRAL TECHNOLOGIES")
+  const crownSignTex = forge.createSignTexture('IVIRRAL TECHNOLOGIES', 'DIGITAL PRODUCTS · SOFTWARE · AUTOMATION', {
+    width: 1536,
+    height: 280,
+    color: '#f4f1ea',
+    subColor: '#d9a46c',
+    font: '600 92px "Manrope", sans-serif',
+    subFont: '500 28px "DM Mono", monospace',
+    letterSpacing: true,
+    accentLine: true,
+  });
+  const crownSign = new THREE.Mesh(
+    new THREE.PlaneGeometry(14.2, 2.1),
+    new THREE.MeshStandardMaterial({
+      map: crownSignTex,
+      emissive: new THREE.Color('#fff1dc'),
+      emissiveMap: crownSignTex,
+      emissiveIntensity: 0.52,
+      transparent: true,
+      roughness: 0.35,
+      metalness: 0.2,
+    })
+  );
+  crownSign.position.set(0, 20.55, 3.44);
+  group.add(crownSign);
+
+  // Symmetrical 3-Story Flanking Corporate Wings (x: -30.5..-12.2 and +12.2..+30.5, z: +3.2..-24, height 15.8m)
+  const finGeo = new THREE.BoxGeometry(0.14, 15.2, 0.58);
+  const finCountPerWing = 20;
+  const finInst = new THREE.InstancedMesh(finGeo, bronze, finCountPerWing * 2);
+  const finDummy = new THREE.Object3D();
+  let finIdx = 0;
+
+  [-1, 1].forEach((side) => {
+    const cx = side * 21.35;
+    // Wing structural volume backing
+    addBox(group, 18.2, 15.6, 26.8, concrete, cx, 7.8, -10.4, true);
+    // Low-iron glazed curtain-wall skin slightly proud of concrete mass
+    const wingGlass = new THREE.Mesh(new THREE.PlaneGeometry(17.6, 14.6), glass);
+    wingGlass.position.set(cx, 7.8, 3.06);
+    group.add(wingGlass);
+    // Travertine horizontal floor spandrel bands & illuminated interior soffit strips
+    [0.3, 5.2, 10.4, 15.6].forEach((fy, levelIdx) => {
+      addBox(group, 18.7, levelIdx === 3 ? 0.65 : 0.44, 27.6, travertine, cx, fy, -10.2, true);
+      addBox(group, 18.8, 0.1, 27.7, bronze, cx, fy + (levelIdx === 3 ? 0.34 : -0.24), -10.2, false);
+      if (levelIdx < 3) {
+        // Warm illuminated office bay glow strips visible from outside
+        addBox(group, 16.4, 0.16, 0.12, warmCove, cx, fy + 4.35, 2.98, false);
+      }
+    });
+    // Vertical bronze sun-shading architectural louver fins across front facade
+    for (let i = 0; i < finCountPerWing; i++) {
+      const fx = side * (12.8 + i * 0.88);
+      finDummy.position.set(fx, 7.9, 3.36);
+      finDummy.rotation.set(0, 0, 0);
+      finDummy.updateMatrix();
+      finInst.setMatrixAt(finIdx++, finDummy.matrix);
+    }
+    // Rooftop solar-canopy louver arrays (modern campus infrastructure)
+    [-4.5, -10.5, -16.5].forEach((rz) => {
+      const rack = addBox(group, 14.2, 0.14, 3.2, titanium, cx, 16.55, rz, true);
+      rack.rotation.x = 0.24;
+      const panelFace = addBox(
+        group,
+        13.8,
+        0.04,
+        2.9,
+        new THREE.MeshStandardMaterial({ color: '#102138', roughness: 0.22, metalness: 0.72 }),
+        cx,
+        16.64,
+        rz,
+        false
+      );
+      panelFace.rotation.x = 0.24;
+    });
+  });
+  finInst.instanceMatrix.needsUpdate = true;
+  group.add(finInst);
 
   // --- MONUMENTAL GLAZED ENTRY FACADE (z = +2) WITH ANIMATED SLIDING DOORS ---
   const facadeLeft = new THREE.Mesh(new THREE.PlaneGeometry(9.6, 11.5), glass);
@@ -315,8 +462,8 @@ export function buildAtrium(forge, screens) {
     group,
     update(elapsed, delta, state) {
       // Smoothly open front sliding glass doors when visitor is near or past arrival
-      const camZ = state.cameraZ ?? 16;
-      const shouldOpen = camZ < 13.5 ? 1 : 0;
+      const camZ = state.cameraZ ?? 49;
+      const shouldOpen = camZ < 17.5 ? 1 : 0;
       doorOpen += (shouldOpen - doorOpen) * Math.min(1, delta * 3.2);
       doorLeft.position.x = -1.18 - doorOpen * 1.9;
       doorRight.position.x = 1.18 + doorOpen * 1.9;

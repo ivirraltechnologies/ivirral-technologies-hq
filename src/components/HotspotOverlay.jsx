@@ -94,8 +94,7 @@ export default function HotspotOverlay({
               </div>
               <p className="dossier-live-note">{currentAi.description}</p>
               <div className="dossier-metric-pair">
-                <span>LATENCY: {currentAi.latency}</span>
-                <span>LOAD: {currentAi.throughput}</span>
+                <span>VISUAL DEMO · ILLUSTRATIVE STATE ONLY</span>
               </div>
             </div>
           )}

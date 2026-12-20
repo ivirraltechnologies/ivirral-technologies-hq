@@ -283,11 +283,11 @@ export class VolumetricEffects {
     if (inst.instanceColor) inst.instanceColor.needsUpdate = true;
     this.group.add(inst);
 
-    // Sculptural exterior campus avenue trees flanking the Atrium forecourt
+    // Sculptural exterior campus avenue trees flanking the outer corporate wings
     const trunkMat = new THREE.MeshStandardMaterial({ color: '#3b332b', roughness: 0.9 });
     const leafMat = new THREE.MeshStandardMaterial({ color: '#2b4029', roughness: 0.78 });
-    [-16, -21, 16, 21].forEach((tx, idx) => {
-      const tz = idx % 2 === 0 ? 12 : -4;
+    [-35, -40, 35, 40].forEach((tx, idx) => {
+      const tz = idx % 2 === 0 ? 16 : 31;
       const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.28, 3.6, 8), trunkMat);
       trunk.position.set(tx, 0.2, tz);
       this.group.add(trunk);
