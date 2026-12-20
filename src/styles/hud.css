@@ -905,3 +905,20 @@
   background: rgba(8, 14, 24, 0.84);
 }
 
+
+
+/* === COMPANY CONTENT & ENQUIRY CLARITY === */
+.zone-purpose{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:.95rem 0 .8rem}
+.zone-purpose article{padding:.72rem .82rem;border:1px solid var(--border-hairline);border-radius:var(--radius-sm);background:rgba(5,11,20,.58)}
+.zone-purpose span{display:block;margin-bottom:.32rem;color:var(--accent-bronze);font-family:var(--font-mono);font-size:.58rem;letter-spacing:.12em}
+.zone-purpose p{margin:0;color:var(--ink-secondary);font-size:.72rem;line-height:1.45}
+.zone-contact{display:flex;flex-wrap:wrap;gap:.6rem 1rem;margin:.85rem 0}
+.zone-contact a,.contact-footer a{display:inline-flex;align-items:center;gap:.4rem;color:var(--ink-primary);font-size:.76rem;text-decoration:none}
+.zone-contact a:hover,.contact-footer a:hover{color:var(--accent-bronze)}
+.explore-note{margin:1rem 0 0;color:var(--ink-secondary);font-size:.82rem;line-height:1.5}
+.contact-footer{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1rem;margin-top:1.1rem;padding-top:.9rem;border-top:1px solid var(--border-hairline)}
+.contact-footer>span{width:100%;color:var(--ink-secondary);font-size:.78rem}
+.contact-footer small{width:100%;color:var(--ink-muted);font-size:.68rem;line-height:1.4}
+.text-input:focus,.text-area:focus{outline:1px solid var(--accent-amber);border-color:var(--accent-amber)}
+@media(max-width:900px){.zone-purpose{display:none}}
+@media(max-width:600px){.zone-contact{display:none}}
