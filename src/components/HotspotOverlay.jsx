@@ -133,7 +133,7 @@ export default function HotspotOverlay({
                 style={{ width: '100%', padding: '0.68rem', marginBottom: '0.6rem' }}
                 onClick={onToggleEdgeSurge}
               >
-                {edgeSurge ? 'Peak Surge Active — Reset' : 'Simulate Peak Global Traffic'}
+                {edgeSurge ? 'Traffic Demo Active — Reset' : 'Simulate a Traffic Pattern'}
               </button>
               <p className="dossier-live-note">
                 Explore illustrative routing paths across sample global locations. This is a visual demo, not live network traffic.
