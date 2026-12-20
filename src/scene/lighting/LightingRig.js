@@ -46,10 +46,10 @@ export class LightingRig {
     this.sunLight.shadow.mapSize.set(shadowMapSize, shadowMapSize);
     this.sunLight.shadow.camera.near = 2;
     this.sunLight.shadow.camera.far = 120;
-    this.sunLight.shadow.camera.left = -22;
-    this.sunLight.shadow.camera.right = 22;
-    this.sunLight.shadow.camera.top = 22;
-    this.sunLight.shadow.camera.bottom = -22;
+    this.sunLight.shadow.camera.left = -26;
+    this.sunLight.shadow.camera.right = 26;
+    this.sunLight.shadow.camera.top = 26;
+    this.sunLight.shadow.camera.bottom = -26;
     this.sunLight.shadow.bias = -0.00045;
     this.sunLight.shadow.normalBias = 0.025;
     this.scene.add(this.sunLight);
@@ -180,8 +180,8 @@ export class LightingRig {
     const targetSunInt = mode.sunIntensity * lp.sunMult;
     this.sunLight.intensity += (targetSunInt - this.sunLight.intensity) * damp;
 
-    // Quantized tight shadow frustum tracking along Z eliminates shimmer while keeping crisp shadows in all rooms
-    const snappedZ = Math.round((cameraPos.z - 6) * 2) / 2;
+    // Quantized tight shadow frustum tracking along Z eliminates shimmer while keeping crisp shadows across exterior & rooms
+    const snappedZ = Math.min(18, Math.round((cameraPos.z - 10) * 2) / 2);
     this._currentSunZ += (snappedZ - this._currentSunZ) * Math.min(1, delta * 8);
     this.sunLight.target.position.set(0, activeZone.floorY, this._currentSunZ);
     this.sunLight.position.set(

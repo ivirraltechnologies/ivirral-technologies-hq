@@ -8,7 +8,7 @@ import {
   addCeilingLightStrip,
 } from './roomHelpers.js';
 
-export function buildPavilion(forge) {
+export function buildPavilion(forge, screens) {
   const group = new THREE.Group();
   group.name = 'zone-06-pavilion';
 
@@ -194,6 +194,26 @@ export function buildPavilion(forge) {
   addRoundedBox(group, 3.4, 0.78, 0.68, travertine, -9.2, floorY + 0.39, -145.5, 0.04);
   addBox(group, 3.3, 0.04, 0.62, walnut, -9.2, floorY + 0.8, -145.5, false);
   group.add(forge.createContactShadow(2.0, 0.6, -9.2, floorY, -145.5, 0.56));
+
+  // Freestanding Partnership & Direct Contact Display Board (driven by screens.pavilionBoard)
+  if (screens) {
+    const pBoard = new THREE.Group();
+    pBoard.position.set(-7.6, floorY, -151.2);
+    pBoard.rotation.y = 0.62;
+    addBox(pBoard, 4.4, 2.52, 0.16, titanium, 0, 2.15, 0, true);
+    addBox(pBoard, 4.46, 0.06, 0.2, bronze, 0, 0.88, 0, false);
+    addBox(pBoard, 4.46, 0.06, 0.2, bronze, 0, 3.42, 0, false);
+    addBox(pBoard, 0.24, 0.88, 0.24, titanium, -1.5, 0.44, 0, true);
+    addBox(pBoard, 0.24, 0.88, 0.24, titanium, 1.5, 0.44, 0, true);
+    const pScreen = new THREE.Mesh(
+      new THREE.PlaneGeometry(4.16, 2.34),
+      new THREE.MeshBasicMaterial({ map: screens.getTexture('pavilionBoard') })
+    );
+    pScreen.position.set(0, 2.15, 0.095);
+    pBoard.add(pScreen);
+    group.add(pBoard);
+    group.add(forge.createContactShadow(2.5, 0.7, -7.6, floorY, -151.2, 0.56));
+  }
 
   // Warm sculptural lounge floor lamp on right foreground
   const lampStem = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.04, 1.9, 10), bronze);
