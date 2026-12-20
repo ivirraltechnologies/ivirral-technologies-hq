@@ -1,0 +1,35 @@
+:root {
+  --bg-void: #050a12;
+  --bg-panel: rgba(8, 14, 24, 0.58);
+  --bg-panel-solid: rgba(9, 15, 25, 0.88);
+  --bg-control-hover: rgba(255, 255, 255, 0.08);
+  --border-hairline: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.24);
+
+  --ink-primary: #f4f1ea;
+  --ink-secondary: #bcc5d0;
+  --ink-muted: #8b96a6;
+
+  --accent-amber: #f58220;
+  --accent-amber-soft: rgba(245, 130, 32, 0.16);
+  --accent-cobalt: #438be8;
+  --accent-cobalt-soft: rgba(67, 139, 232, 0.16);
+  --accent-bronze: #c9a97c;
+
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --blur-glass: blur(20px) saturate(135%);
+  --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --z-canvas: 1;
+  --z-reticles: 10;
+  --z-hud: 20;
+  --z-drawer: 30;
+  --z-modal: 45;
+  --z-preloader: 60;
+}
