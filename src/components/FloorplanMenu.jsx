@@ -18,9 +18,9 @@ export default function FloorplanMenu({ open, activeZoneIndex, onSelectZone, onC
       <div className="modal-panel">
         <div className="modal-header">
           <div>
-            <span className="modal-eyebrow">CAMPUS ELEVATION · 174 M CONTINUOUS SPINE</span>
+            <span className="modal-eyebrow">EXPLORE WHAT WE CAN HELP YOU BUILD</span>
             <h2 id="floorplan-title" className="modal-title">
-              Headquarters Spatial Map
+              Explore Our Services
             </h2>
           </div>
           <button
@@ -28,7 +28,7 @@ export default function FloorplanMenu({ open, activeZoneIndex, onSelectZone, onC
             type="button"
             className="dossier-close"
             onClick={onClose}
-            aria-label="Close floorplan map"
+            aria-label="Close services menu"
           >
             <X size={16} />
           </button>
@@ -55,11 +55,7 @@ export default function FloorplanMenu({ open, activeZoneIndex, onSelectZone, onC
           ))}
         </div>
 
-        <div className="elevation-spine">
-          <span>Z +18M PLAZA</span>
-          <span>────────── CONTINUOUS ARCHITECTURAL AXIS ──────────</span>
-          <span>Z −158M SKYLINE</span>
-        </div>
+        <p className="explore-note">Choose an area to move through the experience. Scroll, use the navigation bar, or select any service directly.</p>
 
         <div
           style={{

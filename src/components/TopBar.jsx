@@ -36,7 +36,7 @@ export default function TopBar({
           e.preventDefault();
           onResetHome();
         }}
-        aria-label="Ivirral Technologies headquarters entrance"
+        aria-label="Ivirral Technologies home"
       >
         <img src="./ivirral-brand.svg" alt="" width="30" height="32" />
         <span className="brand-text">
@@ -45,16 +45,16 @@ export default function TopBar({
         </span>
       </a>
 
-      <nav className="topbar-controls" aria-label="Headquarters controls">
+      <nav className="topbar-controls" aria-label="Experience controls">
         <button
           id="btn-floorplan"
           type="button"
           className="hud-btn"
           onClick={onOpenFloorplan}
-          aria-label="Open campus floorplan"
+          aria-label="Explore Ivirral services"
         >
           <Map size={14} />
-          <span className="hud-btn-label">Map</span>
+          <span className="hud-btn-label">Explore</span>
         </button>
 
         <button
@@ -99,7 +99,7 @@ export default function TopBar({
           className="hud-btn hud-btn-primary"
           onClick={onOpenProjectBrief}
         >
-          <span className="hud-btn-label">Start a Project</span>
+          <span className="hud-btn-label">Discuss a Project</span>
           <ArrowUpRight size={14} />
         </button>
       </nav>

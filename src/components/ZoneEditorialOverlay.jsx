@@ -1,5 +1,5 @@
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { ZONES } from '../data/headquartersData.js';
+import { ArrowRight, ArrowUpRight, Mail, Instagram } from 'lucide-react';
+import { BRAND, ZONES } from '../data/headquartersData.js';
 
 export default function ZoneEditorialOverlay({
   activeZoneIndex,
@@ -30,6 +30,23 @@ export default function ZoneEditorialOverlay({
 
       <p className="zone-description">{zone.description}</p>
 
+      {activeZoneIndex === 0 && (
+        <>
+        <p className="zone-story">{BRAND.story}</p>
+        <div className="zone-purpose">
+          <article><span>OUR VISION</span><p>{BRAND.vision}</p></article>
+          <article><span>OUR MISSION</span><p>{BRAND.mission}</p></article>
+        </div>
+        </>
+      )}
+
+      {activeZoneIndex === 5 && (
+        <div className="zone-contact">
+          <a href={'mailto:' + BRAND.email}><Mail size={13} /> {BRAND.email}</a>
+          <a href={BRAND.instagram} target="_blank" rel="noreferrer"><Instagram size={13} /> Instagram</a>
+        </div>
+      )}
+
       <div className="zone-capabilities" aria-label="Core capabilities">
         {zone.capabilities.map((cap) => (
           <span key={cap} className="zone-cap-tag">
@@ -55,7 +72,7 @@ export default function ZoneEditorialOverlay({
           className="zone-action"
           onClick={onOpenProjectBrief}
         >
-          <span>Initiate Project Briefing</span>
+          <span>Tell Us About Your Project</span>
           <ArrowUpRight size={14} />
         </button>
       )}

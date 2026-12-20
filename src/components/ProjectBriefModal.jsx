@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { X, Copy, Check, Mail } from 'lucide-react';
+import { X, Copy, Check, Mail, Instagram } from 'lucide-react';
 import { BRAND, BRIEF_OPTIONS } from '../data/headquartersData.js';
 
 export default function ProjectBriefModal({
@@ -8,10 +8,13 @@ export default function ProjectBriefModal({
   onSelectBlueprintLayer,
 }) {
   const [trackId, setTrackId] = useState(BRIEF_OPTIONS.tracks[0].id);
-  const [timelineId, setTimelineId] = useState(BRIEF_OPTIONS.timelines[1].id);
+  const [timelineId, setTimelineId] = useState(BRIEF_OPTIONS.timelines[0].id);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [notes, setNotes] = useState('');
+  const [phone, setPhone] = useState('');
+  const [contactMethod, setContactMethod] = useState('Email');
+  const [budget, setBudget] = useState('To be discussed');
   const [copied, setCopied] = useState(false);
 
   if (!open) return null;
@@ -20,12 +23,15 @@ export default function ProjectBriefModal({
   const selectedTimeline = BRIEF_OPTIONS.timelines.find((t) => t.id === timelineId) || BRIEF_OPTIONS.timelines[0];
 
   const briefSummary = [
-    `IVIRRAL TECHNOLOGIES — Project Briefing`,
+    `IVIRRAL TECHNOLOGIES — Project Enquiry`,
     `Focus: ${selectedTrack.label}`,
-    `Timeline: ${selectedTimeline.label}`,
+    `Next step: ${selectedTimeline.label}`,
     `Name: ${name || 'Not specified'}`,
     `Email: ${email || 'Not specified'}`,
-    `Notes: ${notes || 'Scheduling initial discovery conversation.'}`,
+    `Phone: ${phone || 'Not provided'}`,
+    `Preferred contact: ${contactMethod}`,
+    `Budget: ${budget}`,
+    `Project details: ${notes || 'To be discussed.'}`,
   ].join('\n');
 
   const mailtoUrl = `mailto:${BRAND.email}?subject=${encodeURIComponent(
@@ -56,9 +62,9 @@ export default function ProjectBriefModal({
       <div className="modal-panel">
         <div className="modal-header">
           <div>
-            <span className="modal-eyebrow">SKY PAVILION · PROJECT BRIEFING</span>
+            <span className="modal-eyebrow">IVIRRAL TECHNOLOGIES · PROJECT ENQUIRY</span>
             <h2 id="brief-modal-title" className="modal-title">
-              Shape your next build with us.
+              Tell us what you would like to build.
             </h2>
           </div>
           <button
@@ -72,8 +78,9 @@ export default function ProjectBriefModal({
           </button>
         </div>
 
+        <form onSubmit={(e) => { e.preventDefault(); window.location.href = mailtoUrl; }}>
         <div className="field-group">
-          <span className="field-label">Primary Engagement Focus</span>
+          <span className="field-label">What do you need help with?</span>
           <div className="option-grid">
             {BRIEF_OPTIONS.tracks.map((track) => (
               <button
@@ -93,7 +100,7 @@ export default function ProjectBriefModal({
         </div>
 
         <div className="field-group">
-          <span className="field-label">Target Delivery Horizon</span>
+          <span className="field-label">What best describes your situation?</span>
           <div className="option-grid cols-3">
             {BRIEF_OPTIONS.timelines.map((tl) => (
               <button
@@ -118,7 +125,8 @@ export default function ProjectBriefModal({
               id="brief-name"
               type="text"
               className="text-input"
-              placeholder="Alex Mercer"
+              required
+              placeholder="Your full name"
               value={name}
               onChange={(e) => setName(e.target.value)}
             />
@@ -131,13 +139,19 @@ export default function ProjectBriefModal({
               id="brief-email"
               type="email"
               className="text-input"
-              placeholder="alex@company.com"
+              required
+              placeholder="you@company.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
           </div>
         </div>
 
+        <div className="field-group input-row">
+          <div><label htmlFor="brief-phone" className="field-label">Phone or WhatsApp (optional)</label><input id="brief-phone" type="tel" className="text-input" placeholder="Your contact number" value={phone} onChange={(e) => setPhone(e.target.value)} /></div>
+          <div><label htmlFor="brief-contact-method" className="field-label">How should we contact you?</label><select id="brief-contact-method" className="text-input" value={contactMethod} onChange={(e) => setContactMethod(e.target.value)}><option>Email</option><option>Phone</option><option>WhatsApp</option></select></div>
+        </div>
+        <div className="field-group"><label htmlFor="brief-budget" className="field-label">Estimated budget (optional)</label><select id="brief-budget" className="text-input" value={budget} onChange={(e) => setBudget(e.target.value)}><option>To be discussed</option><option>Under ₹25,000</option><option>₹25,000 – ₹50,000</option><option>₹50,000 – ₹1,00,000</option><option>₹1,00,000 – ₹3,00,000</option><option>Above ₹3,00,000</option></select></div>
         <div className="field-group">
           <label htmlFor="brief-notes" className="field-label">
             Project Context & Objectives
@@ -145,7 +159,7 @@ export default function ProjectBriefModal({
           <textarea
             id="brief-notes"
             className="text-area"
-            placeholder="Share a brief overview of what you are building, key goals, or operational bottlenecks..."
+            placeholder="Tell us about your business, the problem you want to solve, important features, or any existing system..."
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
           />
@@ -159,17 +173,20 @@ export default function ProjectBriefModal({
             onClick={handleCopy}
           >
             {copied ? <Check size={14} /> : <Copy size={14} />}
-            <span>{copied ? 'Brief Copied' : 'Copy Summary'}</span>
+            <span>{copied ? 'Brief Copied' : 'Copy Enquiry'}</span>
           </button>
 
-          <a
-            id="btn-send-brief"
-            className="hud-btn hud-btn-primary"
-            href={mailtoUrl}
-          >
+          <button id="btn-send-brief" type="submit" className="hud-btn hud-btn-primary">
             <Mail size={14} />
-            <span>Email {BRAND.email}</span>
-          </a>
+            <span>Send Enquiry by Email</span>
+          </button>
+        </div>
+        </form>
+        <div className="contact-footer">
+          <span>Prefer to contact us directly?</span>
+          <a href={'mailto:' + BRAND.email}><Mail size={13} /> {BRAND.email}</a>
+          <a href={BRAND.instagram} target="_blank" rel="noreferrer"><Instagram size={13} /> Instagram</a>
+          <small>Your enquiry opens in your email app. No information is stored on this website.</small>
         </div>
       </div>
     </div>

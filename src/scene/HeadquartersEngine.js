@@ -149,7 +149,7 @@ export class HeadquartersEngine {
     this.renderer.shadowMap.type = this._isSoftwareGL
       ? THREE.BasicShadowMap
       : THREE.PCFSoftShadowMap;
-    this.renderer.domElement.setAttribute('aria-label', 'Interactive 3D Ivirral Technologies Headquarters');
+    this.renderer.domElement.setAttribute('aria-label', 'Interactive 3D Ivirral Technologies experience');
     this.renderer.domElement.style.display = 'block';
     this.renderer.domElement.style.width = '100%';
     this.renderer.domElement.style.height = '100%';
@@ -234,7 +234,7 @@ export class HeadquartersEngine {
     // Render first frame before signalling ready so preloader dissolves into crisp art
     this.lighting.update(0.05, ZONES[0], ZONES[1], this.camera.position);
     this._renderFrame();
-    this._emitProgress(100, 'Opening headquarters portals…');
+    this._emitProgress(100, 'Opening the Ivirral experience…');
     if (this.callbacks.onReady) this.callbacks.onReady();
 
     this._timeoutId = null;
