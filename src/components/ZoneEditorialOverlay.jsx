@@ -1,6 +1,5 @@
 import { ArrowRight, ArrowUpRight, Mail, Instagram } from 'lucide-react';
-import { BRAND } from '../data/headquartersData.js';
-import { ZONES } from '../data/headquartersData.js';
+import { BRAND, ZONES } from '../data/headquartersData.js';
 
 export default function ZoneEditorialOverlay({
   activeZoneIndex,
@@ -32,10 +31,13 @@ export default function ZoneEditorialOverlay({
       <p className="zone-description">{zone.description}</p>
 
       {activeZoneIndex === 0 && (
+        <>
+        <p className="zone-story">{BRAND.story}</p>
         <div className="zone-purpose">
-          <article><span>OUR VISION</span><p>To become a trusted technology partner helping businesses grow through useful, accessible and future-ready digital experiences.</p></article>
-          <article><span>OUR MISSION</span><p>To turn business challenges into dependable digital solutions through thoughtful design, practical engineering and clear collaboration.</p></article>
+          <article><span>OUR VISION</span><p>{BRAND.vision}</p></article>
+          <article><span>OUR MISSION</span><p>{BRAND.mission}</p></article>
         </div>
+        </>
       )}
 
       {activeZoneIndex === 5 && (
