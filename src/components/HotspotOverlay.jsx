@@ -78,7 +78,7 @@ export default function HotspotOverlay({
 
           {activeHotspot.interactiveType === 'neural-core' && (
             <div className="dossier-controls">
-              <span className="dossier-ctrl-label">Live Neural Core Simulation</span>
+              <span className="dossier-ctrl-label">Interactive AI Workflow Demo</span>
               <div className="mode-btn-row">
                 {AI_CORE_MODES.map((m) => (
                   <button
@@ -125,7 +125,7 @@ export default function HotspotOverlay({
 
           {activeHotspot.interactiveType === 'edge-globe' && (
             <div className="dossier-controls">
-              <span className="dossier-ctrl-label">Edge Traffic Telemetry</span>
+              <span className="dossier-ctrl-label">Illustrative Network Routing</span>
               <button
                 id="btn-edge-surge"
                 type="button"
@@ -136,7 +136,7 @@ export default function HotspotOverlay({
                 {edgeSurge ? 'Peak Surge Active — Reset' : 'Simulate Peak Global Traffic'}
               </button>
               <p className="dossier-live-note">
-                Toggle routing simulation speed across Bengaluru, Singapore, Tokyo, Frankfurt, London, New York, and San Francisco.
+                Explore illustrative routing paths across sample global locations. This is a visual demo, not live network traffic.
               </p>
             </div>
           )}
