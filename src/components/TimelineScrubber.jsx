@@ -20,7 +20,7 @@ export default function TimelineScrubber({
 
   return (
     <>
-      <nav className="timeline-dock" aria-label="Headquarters spatial timeline">
+      <nav className="timeline-dock" aria-label="Ivirral experience navigation">
         <div
           id="timeline-scrubber-track"
           ref={trackRef}
