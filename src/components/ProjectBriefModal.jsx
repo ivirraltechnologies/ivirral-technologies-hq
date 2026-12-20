@@ -8,7 +8,7 @@ export default function ProjectBriefModal({
   onSelectBlueprintLayer,
 }) {
   const [trackId, setTrackId] = useState(BRIEF_OPTIONS.tracks[0].id);
-  const [timelineId, setTimelineId] = useState(BRIEF_OPTIONS.timelines[1].id);
+  const [timelineId, setTimelineId] = useState(BRIEF_OPTIONS.timelines[0].id);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [notes, setNotes] = useState('');
@@ -23,7 +23,7 @@ export default function ProjectBriefModal({
   const selectedTimeline = BRIEF_OPTIONS.timelines.find((t) => t.id === timelineId) || BRIEF_OPTIONS.timelines[0];
 
   const briefSummary = [
-    `IVIRRAL TECHNOLOGIES — Project Briefing`,
+    `IVIRRAL TECHNOLOGIES — Project Enquiry`,
     `Focus: ${selectedTrack.label}`,
     `Next step: ${selectedTimeline.label}`,
     `Name: ${name || 'Not specified'}`,
@@ -78,6 +78,7 @@ export default function ProjectBriefModal({
           </button>
         </div>
 
+        <form onSubmit={(e) => { e.preventDefault(); window.location.href = mailtoUrl; }}>
         <div className="field-group">
           <span className="field-label">What do you need help with?</span>
           <div className="option-grid">
@@ -124,6 +125,7 @@ export default function ProjectBriefModal({
               id="brief-name"
               type="text"
               className="text-input"
+              required
               placeholder="Your full name"
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -137,6 +139,7 @@ export default function ProjectBriefModal({
               id="brief-email"
               type="email"
               className="text-input"
+              required
               placeholder="you@company.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -173,15 +176,12 @@ export default function ProjectBriefModal({
             <span>{copied ? 'Brief Copied' : 'Copy Enquiry'}</span>
           </button>
 
-          <a
-            id="btn-send-brief"
-            className="hud-btn hud-btn-primary"
-            href={mailtoUrl}
-          >
+          <button id="btn-send-brief" type="submit" className="hud-btn hud-btn-primary">
             <Mail size={14} />
             <span>Send Enquiry by Email</span>
-          </a>
+          </button>
         </div>
+        </form>
         <div className="contact-footer">
           <span>Prefer to contact us directly?</span>
           <a href={'mailto:' + BRAND.email}><Mail size={13} /> {BRAND.email}</a>
