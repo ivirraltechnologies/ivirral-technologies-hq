@@ -442,7 +442,7 @@ export const HOTSPOTS = [
     focusTarget: [-0.8, 2.25, -119.5],
     headline: 'Global Distributed Edge Fabric',
     summary:
-      'Live geodesic routing matrix illustrating encrypted packet flows connecting regional cloud nodes across Bengaluru, Singapore, Tokyo, Frankfurt, London, New York, and San Francisco.',
+      'An illustrative network map showing how a business application could connect to cloud services in different regions. The animation uses sample routes only and does not display live customer traffic.',
     specs: [
       { label: 'Illustration', value: 'Concept network demo' },
       { label: 'Active Arcs', value: '10 intercontinental routes' },
@@ -510,6 +510,8 @@ export const BRIEF_OPTIONS = {
     { id: 'custom-platform', label: 'Custom Application or Dashboard', layer: 'systems' },
     { id: 'ai-automation', label: 'AI or Workflow Automation', layer: 'systems' },
     { id: 'cloud-scale', label: 'Cloud, Deployment or Maintenance', layer: 'growth' },
+    { id: 'integrations', label: 'API and Third-Party Integrations', layer: 'systems' },
+    { id: 'guidance', label: 'Not Sure Yet — Help Me Plan', layer: 'architecture' },
   ],
   timelines: [
     { id: 'new-project', label: 'Plan a new project' },
