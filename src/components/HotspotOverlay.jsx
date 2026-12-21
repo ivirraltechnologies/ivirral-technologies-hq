@@ -1,35 +1,40 @@
-import { X, ArrowUpRight } from 'lucide-react';
-import {
-  HOTSPOTS,
-  AI_CORE_MODES,
-  DESIGN_WALL_PROJECTS,
-  BLUEPRINT_LAYERS,
-} from '../data/headquartersData.js';
+import { X, ArrowUpRight, MonitorPlay } from 'lucide-react';
+import { HOTSPOTS } from '../data/headquartersData.js';
 
 export default function HotspotOverlay({
   visibleHotspots,
+  visibleScreens = [],
   focusedHotspotId,
+  hideReticles = false,
   onFocusHotspot,
   onCloseDossier,
-  aiCoreMode,
-  onSetAiCoreMode,
-  designWallMode,
-  onSetDesignWallMode,
-  blueprintLayer,
-  onSetBlueprintLayer,
-  edgeSurge,
-  onToggleEdgeSurge,
   onOpenProjectBrief,
   onOpenDemo,
 }) {
   const activeHotspot = focusedHotspotId
     ? HOTSPOTS.find((h) => h.id === focusedHotspotId)
     : null;
-  const currentAi = AI_CORE_MODES.find((m) => m.id === aiCoreMode) || AI_CORE_MODES[0];
 
   return (
     <>
+      {!hideReticles && (
       <div className="reticle-layer" aria-label="Interactive points of interest">
+        {visibleScreens.map((scr) => (
+          <button
+            key={scr.id}
+            id={scr.id}
+            type="button"
+            className="screen-beacon"
+            style={{ left: `${scr.x}px`, top: `${scr.y}px` }}
+            onClick={() => onOpenDemo(scr.demoId)}
+            aria-label={scr.label}
+          >
+            <MonitorPlay size={13} />
+            <span>{scr.label}</span>
+            <ArrowUpRight size={12} />
+          </button>
+        ))}
+
         {visibleHotspots.map((h) => (
           <button
             key={h.id}
@@ -45,6 +50,7 @@ export default function HotspotOverlay({
           </button>
         ))}
       </div>
+      )}
 
       {activeHotspot && (
         <aside
@@ -77,108 +83,31 @@ export default function HotspotOverlay({
             ))}
           </div>
 
-          {activeHotspot.demoId && onOpenDemo && (
+          <div className="dossier-controls">
+            {activeHotspot.demoId && onOpenDemo && (
+              <button
+                id="btn-launch-hotspot-demo"
+                type="button"
+                className="hud-btn hud-btn-primary"
+                style={{ width: '100%', justifyContent: 'center', marginBottom: '0.55rem' }}
+                onClick={() => onOpenDemo(activeHotspot.demoId)}
+              >
+                <MonitorPlay size={14} />
+                <span>Launch Interactive Demo</span>
+              </button>
+            )}
+
             <button
-              id="btn-launch-hotspot-demo"
+              id="btn-dossier-brief"
               type="button"
-              className="hud-btn hud-btn-primary"
-              style={{ width: '100%', justifyContent: 'center', marginBottom: '1rem' }}
-              onClick={() => onOpenDemo(activeHotspot.demoId)}
+              className="hud-btn"
+              style={{ width: '100%', justifyContent: 'center' }}
+              onClick={onOpenProjectBrief}
             >
-              <span>Launch Interactive Demo</span>
+              <span>Discuss This Service</span>
               <ArrowUpRight size={14} />
             </button>
-          )}
-
-          {activeHotspot.interactiveType === 'neural-core' && (
-            <div className="dossier-controls">
-              <span className="dossier-ctrl-label">Preview AI Use Case</span>
-              <div className="mode-btn-row">
-                {AI_CORE_MODES.map((m) => (
-                  <button
-                    key={m.id}
-                    id={`btn-ai-mode-${m.id}`}
-                    type="button"
-                    className={`mode-btn ${aiCoreMode === m.id ? 'is-active' : ''}`}
-                    onClick={() => onSetAiCoreMode(m.id)}
-                  >
-                    {m.label}
-                  </button>
-                ))}
-              </div>
-              <p className="dossier-live-note">{currentAi.description}</p>
-            </div>
-          )}
-
-          {activeHotspot.interactiveType === 'design-wall' && (
-            <div className="dossier-controls">
-              <span className="dossier-ctrl-label">Preview Wall Track</span>
-              <div className="mode-btn-row">
-                {DESIGN_WALL_PROJECTS.map((proj) => (
-                  <button
-                    key={proj.id}
-                    id={`btn-design-track-${proj.id}`}
-                    type="button"
-                    className={`mode-btn ${designWallMode === proj.id ? 'is-active' : ''}`}
-                    onClick={() => onSetDesignWallMode(proj.id)}
-                  >
-                    0{proj.id + 1}
-                  </button>
-                ))}
-              </div>
-              <p className="dossier-live-note">
-                <strong>{DESIGN_WALL_PROJECTS[designWallMode]?.label}:</strong>{' '}
-                {DESIGN_WALL_PROJECTS[designWallMode]?.subtitle}
-              </p>
-            </div>
-          )}
-
-          {activeHotspot.interactiveType === 'edge-globe' && (
-            <div className="dossier-controls">
-              <span className="dossier-ctrl-label">Global Routing Preview</span>
-              <button
-                id="btn-edge-surge"
-                type="button"
-                className={`mode-btn ${edgeSurge ? 'is-active' : ''}`}
-                style={{ width: '100%', padding: '0.68rem', marginBottom: '0.6rem' }}
-                onClick={onToggleEdgeSurge}
-              >
-                {edgeSurge ? 'Reset Traffic Preview' : 'Preview Peak Traffic Pattern'}
-              </button>
-              <p className="dossier-live-note">
-                Shows how connected cloud applications route requests across regions cleanly during traffic spikes.
-              </p>
-            </div>
-          )}
-
-          {activeHotspot.interactiveType === 'blueprint-table' && (
-            <div className="dossier-controls">
-              <span className="dossier-ctrl-label">Planning Model Focus</span>
-              <div className="mode-btn-row">
-                {BLUEPRINT_LAYERS.map((layer) => (
-                  <button
-                    key={layer.id}
-                    id={`btn-blueprint-${layer.id}`}
-                    type="button"
-                    className={`mode-btn ${blueprintLayer === layer.id ? 'is-active' : ''}`}
-                    onClick={() => onSetBlueprintLayer(layer.id)}
-                  >
-                    {layer.label}
-                  </button>
-                ))}
-              </div>
-              <button
-                id="btn-dossier-brief"
-                type="button"
-                className="hud-btn"
-                style={{ width: '100%', justifyContent: 'center', marginTop: '0.45rem' }}
-                onClick={onOpenProjectBrief}
-              >
-                <span>Send Project Enquiry</span>
-                <ArrowUpRight size={14} />
-              </button>
-            </div>
-          )}
+          </div>
         </aside>
       )}
     </>

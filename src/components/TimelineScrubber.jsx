@@ -70,7 +70,7 @@ export default function TimelineScrubber({
         </div>
       </nav>
       <div className="timeline-hint" aria-hidden="true">
-        Scroll / Keys 1–6
+        Scroll / Keys 1–{ZONES.length}
       </div>
     </>
   );

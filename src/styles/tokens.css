@@ -1,8 +1,8 @@
 :root {
   --bg-void: #050a12;
-  --bg-panel: rgba(8, 14, 24, 0.58);
-  --bg-panel-solid: rgba(9, 15, 25, 0.88);
-  --bg-control-hover: rgba(255, 255, 255, 0.08);
+  --bg-panel: rgba(8, 14, 24, 0.72);
+  --bg-panel-solid: rgba(9, 15, 25, 0.92);
+  --bg-control-hover: rgba(255, 255, 255, 0.1);
   --border-hairline: rgba(255, 255, 255, 0.12);
   --border-strong: rgba(255, 255, 255, 0.24);
 

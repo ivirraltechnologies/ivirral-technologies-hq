@@ -2,12 +2,14 @@
 // Starts muted and smoothly fades in on user click to comply with browser autoplay policies.
 
 const ZONE_TONES = [
-  { root: 110, fifth: 164.8, filter: 420, vol: 0.045 }, // Atrium — warm airy open chord
-  { root: 130.8, fifth: 196.0, filter: 380, vol: 0.04 }, // Workspace — gentle organic warmth
-  { root: 146.8, fifth: 220.0, filter: 460, vol: 0.036 }, // Studio — crisp subtle hum
-  { root: 164.8, fifth: 246.9, filter: 680, vol: 0.044 }, // AI Lab — crystalline precision
-  { root: 98.0, fifth: 146.8, filter: 310, vol: 0.048 }, // Systems Vault — deep airflow resonance
-  { root: 123.5, fifth: 185.0, filter: 520, vol: 0.046 }, // Sky Pavilion — twilight harmonic pad
+  { root: 110.0, fifth: 164.8, filter: 440, vol: 0.044 }, // 01 Exterior Arrival — open airy morning chord
+  { root: 116.5, fifth: 174.6, filter: 410, vol: 0.042 }, // 02 Reception & Lobby — warm wood hospitality
+  { root: 130.8, fifth: 196.0, filter: 430, vol: 0.040 }, // 03 Café & Design Commons — bright organic warmth
+  { root: 146.8, fifth: 220.0, filter: 470, vol: 0.036 }, // 04 Software Studio — crisp focused hum
+  { root: 123.5, fifth: 185.0, filter: 380, vol: 0.038 }, // 05 Executive Boardroom — resonant calm
+  { root: 164.8, fifth: 246.9, filter: 650, vol: 0.042 }, // 06 AI & Automation Lab — crystalline precision
+  { root: 98.0, fifth: 146.8, filter: 320, vol: 0.046 },  // 07 Cloud & Support Center — quiet airflow depth
+  { root: 138.6, fifth: 207.7, filter: 520, vol: 0.045 }, // 08 Sky Pavilion — panoramic warm pad
 ];
 
 export class SpatialAudioEngine {

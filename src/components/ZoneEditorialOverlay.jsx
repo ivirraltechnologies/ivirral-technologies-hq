@@ -11,6 +11,7 @@ import { BRAND, ZONES } from '../data/headquartersData.js';
 
 export default function ZoneEditorialOverlay({
   activeZoneIndex,
+  isLastZone,
   hidden,
   expanded,
   onToggleExpanded,
@@ -119,7 +120,7 @@ export default function ZoneEditorialOverlay({
             </>
           )}
 
-          {activeZoneIndex === 5 && (
+          {isLastZone && (
             <div className="zone-contact">
               <a href={'mailto:' + BRAND.email}>
                 <Mail size={13} /> {BRAND.email}

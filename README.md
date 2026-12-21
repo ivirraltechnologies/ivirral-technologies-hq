@@ -1,51 +1,51 @@
-# IVIRRAL TECHNOLOGIES — Interactive 3D Experience
+# IVIRRAL TECHNOLOGIES — Photorealistic 3D Walkthrough
 
-An immersive, continuous real-time 3D web experience for **IVIRRAL TECHNOLOGIES**. Visitors arrive outside a full multi-story corporate building and landscaped arrival campus before gliding seamlessly along one continuous architectural spine across six connected service spaces.
+An architectural, photorealistic web experience for **IVIRRAL TECHNOLOGIES**, spanning **8 seamlessly connected real-world spaces** powered by a real-time **WebGL2 3D-Depth Parallax, Optical Dolly & Atmospheric Shader Engine** — paired with a 6-app **Interactive Capability Demo Studio** and direct project enquiry workflow.
 
 ---
 
-## Six Connected Environments
+## Eight Connected Architectural Spaces
 
-| Zone | Space | Focus | Highlights |
+| Space | Name | Focus | Interactive Highlights |
 | --- | --- | --- | --- |
-| **01** | **Welcome to Ivirral** | `COMPANY OVERVIEW` | Full multi-story exterior building with illuminated rooftop **IVIRRAL TECHNOLOGIES** signage, 3-story flanking wings with bronze louver fins & solar canopies, arrival driveway, bollards, reflecting pools, monument pylon, sliding glass doors, and clickable reception UI showcase boards. |
-| **02** | **Digital Experiences** | `DESIGN & DIGITAL` | Fluted white oak ceiling slats, living moss wall, cantilevered mezzanine, and clickable **Web & Storefront Preview Wall** and mezzanine monitors opening the interactive **E-Commerce Storefront** demo. |
-| **03** | **Software Development** | `CUSTOM SOFTWARE` | Clickable dual engineer bay monitors, prototype plinth laptop & spatial slab, and sprint room wall previewing the **Login Portal**, **Smart Form**, and **Operations Dashboard** demos. |
-| **04** | **AI & Automation** | `INTELLIGENT WORKFLOWS` | Octagonal dome housing an interactive **AI Workflows** visual demo (`Assistants`, `Workflows`, `Data Prep`) surrounded by four clickable **AI Assistant & Workflow Runner** preview panels. |
-| **05** | **Cloud & Support** | `DEPLOYMENT & CARE` | Glass skywalk above fiber-optic conduits, server gallery, clickable **Cloud Deploy Console** preview panels, and illustrative concept routing map. |
-| **06** | **Let’s Work Together** | `START A CONVERSATION` | Ascending gallery ramp opening onto a 270° panoramic glass pavilion with a project planning model, freestanding clickable **Project Scope Builder** board, and validated email enquiry modal. |
+| **01** | **Welcome to Ivirral** | `COMPANY OVERVIEW` | Sunlit multi-story travertine, glass & bronze-louver campus exterior with roofline **IVIRRAL TECHNOLOGIES** signage, reflecting pools, arrival driveway, olive trees, and company vision/mission overview. |
+| **02** | **Reception & Lobby** | `FIRST IMPRESSIONS` | Horizontal reclaimed-timber feature wall with backlit brass **IVIRRAL TECHNOLOGIES** signage, terrazzo-and-wood desk, steel fern planters, and clickable analytics wall display (**Dashboard Demo**). |
+| **03** | **Café & Design Commons** | `DESIGN & DIGITAL` | Tall sunlit black-framed windows, steel I-beams, timber & acoustic ceiling, white bell pendant lamps, oak collaboration tables, espresso bar, and **Storefront Demo** trigger. |
+| **04** | **Software Studio** | `CUSTOM SOFTWARE` | Daylight engineering benches with dual monitors, oak acoustic ceiling slats, glass sprint huddle room, and clickable **Login Portal** & **Operations Dashboard** triggers. |
+| **05** | **Executive Boardroom** | `DASHBOARDS & STRATEGY` | Panel-molded walls, tall draped windows, monumental walnut table with mirror-black glass spine reflecting the recessed multi-screen **Operations Dashboard** video wall. |
+| **06** | **AI & Automation Lab** | `INTELLIGENT WORKFLOWS` | Concrete & smoked-glass applied AI studio with oak ceiling baffles and clickable wall-mounted workflow automation display (**AI & Workflow Runner Demo**). |
+| **07** | **Cloud & Support Center** | `DEPLOYMENT & CARE` | Glass-enclosed enterprise server room beside dark slate terrazzo corridor, travertine ops console, and clickable multi-monitor **Cloud Deploy Console** wall. |
+| **08** | **Sky Pavilion & Contact** | `START A CONVERSATION` | 270° panoramic skyline lounge, fluted walnut ceiling, cognac-leather & linen seating, olive trees, clickable roadmap easel (**Smart Scope Form**), and direct Email / Instagram contact. |
 
 ---
 
-## Rendering & Architecture Highlights
+## Technology & Visual Highlights
 
-- **Continuous One-Shot Camera Choreography**: Two 24-point centripetal Catmull-Rom splines (`CameraChoreographer.js`) opening on an elevated wide establishing shot (`z = 51`) framing the entire building and campus infrastructure, smoothly transitioning through all six connected spaces.
-- **Procedural PBR Material Forge (`MaterialForge.js`)**: Paired diffuse, roughness, and bump maps synthesized procedurally on canvas with zero heavy external texture downloads.
-- **Interactive Capability Demo Studio (`InteractiveDemoModal.jsx`)**: Six live, working client-facing UI demos accessible via the topbar **Demos** button, the compact room bar, any hotspot dossier, or by **clicking directly on the 3D display boards** inside each room:
-  - **Operations Dashboard**: Date-range switching, animated KPIs and bar chart, live search/status filter, click-to-cycle status badges, and inline record creation.
-  - **Role-Based Login Portal**: Sign In / Create Account / Magic Link tabs, 1-click role presets, password visibility toggle, and unlocked portal view.
-  - **Multi-Step Smart Scope Form**: 3-step guided builder with industry chips, team-size slider, capability cards, validation, summary receipt, and direct handoff to project enquiry.
-  - **E-Commerce Storefront**: Category/search filters, interactive color swatch pickers, live cart quantity controls, shipping calculation, and demo express checkout.
-  - **AI Assistant & Workflow Runner**: Streaming token-by-token answers plus a 5-step toggleable business automation runner.
-  - **Cloud Deployment Console**: Environment & backup schedule switchers with an animated 5-stage release pipeline and scrolling terminal log.
-- **Unobstructed Opening View & Collapsible Panel (`ZoneEditorialOverlay.jsx`)**: Opens with a sleek compact lower-left cinema bar (`Details` toggle, `Live Demo`, `Enter →`) leaving the full exterior building unobstructed until expanded.
-- **HDRI Sky & Adaptive Shadows (`LightingRig.js`)**: Lazily baked equirectangular sky domes transformed via `PMREMGenerator` for **Golden Hour**, **Architectural Noon**, and **Midnight Studio** lighting presets plus a camera-tracking shadow frustum widened for the exterior facade.
-- **Cinematic Post-Processing & Adaptive Fallback (`HeadquartersEngine.js`)**:
-  - **Ultra Tier (Hardware GPUs)**: 4× MSAA `HalfFloat` `EffectComposer`, `UnrealBloomPass`, custom `CinemaGradeShader`, `OutputPass`, `2048×2048` `PCFSoftShadowMap`, capped 2× DPR.
-  - **Active + Adjacent Room Culling**: Renders and updates only the active space and its immediate neighbors, keeping sightlines intact while cutting draw calls by ~65%.
-  - **Automatic Software-GL Safe Mode**: Detects SwiftShader/llvmpipe/Mesa or sustained slow frame intervals and activates `is-software-gl` balanced rendering cleanly without starving the compositor.
-- **Articulated Human Presence (`HumanSystem.js`)**: 14 articulated figures performing walking gait loops, seated typing motions, conversational gestures, and atrium concierge duty.
-- **Procedural Spatial Audio (`SpatialAudioEngine.js`)**: Zero-asset Web Audio API soundscape (muted until toggled).
+- **Real-Time WebGL2 Cinema Walkthrough Engine (`CinemaStageEngine.js` & `cinemaShaders.js`)**:
+  - Eight high-resolution `1920×1080` architectural WebP plates (`~2.0 MB` total with perspective depth maps) streamed progressively so the opening exterior appears immediately.
+  - 3-tap iterative perspective depth-parallax shader reacting smoothly to cursor movement and subtle Steadicam breathing.
+  - Seamless optical dolly transitions with radial perspective push, subtle motion micro-blur, and warm doorway aperture glow between rooms.
+  - Floating sunlit dust-mote particle overlay responding subtly to lighting moods.
+- **Live Lighting Switcher**: Instant real-time grading between **Daylight** (crisp architectural clarity), **Golden Hour** (warm sunlight wash & soft diagonal shafts), and **Evening Studio** (cool slate shadows preserving illuminated interiors and displays).
+- **Interactive Capability Demo Studio (`InteractiveDemoModal.jsx`)**: Six live, client-facing UI demos launchable from the top bar **Demos** button, each space's compact bar, hotspot dossiers, or directly from **clickable displays inside the rooms**:
+  - **Operations Dashboard** (date horizons, KPIs, bar chart, filters, status cycling, add row)
+  - **Role-Based Login Portal** (Sign In / Create Account / Magic Link, role presets, password toggle, portal view)
+  - **Multi-Step Smart Scope Form** (3-step builder, industry chips, team-size slider, summary, direct brief handoff)
+  - **E-Commerce Storefront** (category/search filter, color swatches, cart quantities, shipping, demo checkout)
+  - **AI Assistant & Workflow Runner** (streaming responses + 5-step toggleable automation runner)
+  - **Cloud Deployment Console** (environment & backup switchers, animated 5-stage release pipeline, terminal logs)
+- **Visual Explore Menu (`FloorplanMenu.jsx`)**: 4×2 photographic thumbnail gallery jumping cleanly to any space.
+- **Collapsible Opening HUD (`ZoneEditorialOverlay.jsx`)**: Starts compact so the full building and rooms stay unobstructed until expanded.
+- **Spatial Audio (`SpatialAudioEngine.js`)**: Procedural Web Audio API soundscapes tailored for all 8 spaces (muted until toggled).
 
 ---
 
 ## Controls & Shortcuts
 
-- **Scroll / Trackpad / Touch Drag**: Glide forward or backward along the architectural spline.
-- **Click 3D Display Boards**: Hover and click any screen mounted inside the rooms to open its matching live UI demo directly.
-- **Timeline Scrubber**: Click any space (`01 Welcome` – `06 Contact`) or drag the progress rail directly.
-- **Top Bar**: `Explore` services menu, `Demos` studio launcher, `Golden / Daylight / Midnight` lighting switcher, `Tour` auto-cruise, spatial audio toggle, and `Discuss a Project`.
-- **Keyboard Shortcuts**: `Arrow Keys` step along the spline, `1`–`6` jump to spaces, `Space` toggles Auto-Tour, `Esc` closes modals/dossiers or collapses the details panel.
+- **Scroll / Trackpad / Touch Drag**: Glide smoothly through all 8 connected spaces.
+- **Click Illuminated Screen Beacons**: Open the corresponding live interactive UI demo directly from the room's wall display or monitor.
+- **Explore Menu / Timeline Scrubber**: Jump straight to any space (`01 Arrival` – `08 Contact`) or scrub continuously.
+- **Keyboard Shortcuts**: `Arrow Keys` step forward/backward, `1`–`8` jump to spaces, `Space` toggles Auto-Tour, `Esc` closes modals/dossiers or collapses Details.
 
 ---
 
@@ -68,17 +68,9 @@ npm run preview
 ## Stack
 
 - **React 18** + **Vite 6**
-- **Three.js 0.175** (WebGL2, GLSL shaders, InstancedMesh, PMREM, EffectComposer)
-- **Vanilla CSS** design system with Google Fonts (`Instrument Serif`, `Manrope`, `DM Mono`)
+- **Three.js 0.175** (WebGL2 custom GLSL shader engine + perspective particles)
+- **Vanilla CSS** design system (`Instrument Serif`, `Manrope`, `DM Mono`)
 - **Lucide React** icons
-
----
-
-## Verification Notes
-
-- Verified clean production build (`vite build`, zero warnings/errors, split vendor chunks for `three`, `react`, and app code).
-- Verified HTTP 200 delivery, zero console/page errors, exactly one semantic `<h1>`, preloader dismissal, Zone 01 HUD accessibility tree, and automatic `is-software-gl` safe-mode activation in headless Chromium.
-- Headless remote sandbox screenshot capture (`capturePage`) timed out under SwiftShader WebGL; visual screenshot review in a hardware-accelerated desktop browser is recommended prior to public launch.
 
 ---
 

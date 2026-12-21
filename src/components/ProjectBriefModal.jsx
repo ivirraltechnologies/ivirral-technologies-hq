@@ -90,7 +90,7 @@ export default function ProjectBriefModal({
                 className={`option-btn ${trackId === track.id ? 'is-active' : ''}`}
                 onClick={() => {
                   setTrackId(track.id);
-                  onSelectBlueprintLayer(track.layer);
+                  onSelectBlueprintLayer?.(track.layer);
                 }}
               >
                 {track.label}

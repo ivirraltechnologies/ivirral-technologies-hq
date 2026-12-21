@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
-import { HeadquartersEngine } from './scene/HeadquartersEngine.js';
+import { CinemaStageEngine } from './scene/CinemaStageEngine.js';
 import { SpatialAudioEngine } from './audio/SpatialAudioEngine.js';
 import { BRAND, LIGHTING_MODES, ZONES } from './data/headquartersData.js';
 import Preloader from './components/Preloader.jsx';
@@ -18,7 +18,7 @@ export default function App() {
   const lastZoneRef = useRef(0);
   const touchYRef = useRef(null);
 
-  const [loadProgress, setLoadProgress] = useState(8);
+  const [loadProgress, setLoadProgress] = useState(10);
   const [loadStatus, setLoadStatus] = useState('Preparing the Ivirral experience…');
   const [ready, setReady] = useState(false);
   const [webglError, setWebglError] = useState(null);
@@ -27,16 +27,13 @@ export default function App() {
   const [activeZoneIndex, setActiveZoneIndex] = useState(0);
   const [autoTour, setAutoTour] = useState(false);
   const [visibleHotspots, setVisibleHotspots] = useState([]);
+  const [visibleScreens, setVisibleScreens] = useState([]);
 
-  const [lightingMode, setLightingMode] = useState('golden');
+  const [lightingMode, setLightingMode] = useState('daylight');
   const [audioEnabled, setAudioEnabled] = useState(false);
   const [focusedHotspotId, setFocusedHotspotId] = useState(null);
   const [editorialExpanded, setEditorialExpanded] = useState(false);
   const [activeDemoId, setActiveDemoId] = useState(null);
-  const [aiCoreMode, setAiCoreMode] = useState('inference');
-  const [designWallMode, setDesignWallMode] = useState(0);
-  const [blueprintLayer, setBlueprintLayer] = useState('architecture');
-  const [edgeSurge, setEdgeSurge] = useState(false);
   const [briefOpen, setBriefOpen] = useState(false);
   const [floorplanOpen, setFloorplanOpen] = useState(false);
 
@@ -48,7 +45,7 @@ export default function App() {
     audioRef.current?.playChime(587.33);
   }, []);
 
-  // Initialize Three.js WebGL Engine & Spatial Audio (StrictMode-safe cleanup)
+  // Initialize Photorealistic WebGL2 Cinema Walkthrough Engine & Spatial Audio
   useEffect(() => {
     const container = stageRef.current;
     if (!container) return;
@@ -57,26 +54,20 @@ export default function App() {
     audioRef.current = audio;
 
     try {
-      const engine = new HeadquartersEngine(container, {
+      const engine = new CinemaStageEngine(container, {
         onLoadProgress: (pct, msg) => {
           setLoadProgress(pct);
           setLoadStatus(msg);
         },
         onReady: () => {
-          setTimeout(() => setReady(true), 260);
-        },
-        onOpenDemo: (demoId) => {
-          setEditorialExpanded(false);
-          setFloorplanOpen(false);
-          setBriefOpen(false);
-          setActiveDemoId(demoId);
-          audio.playChime(587.33);
+          setTimeout(() => setReady(true), 220);
         },
         onFrameState: (fs) => {
           setProgress(fs.progress);
           setActiveZoneIndex(fs.activeZoneIndex);
           setAutoTour(fs.autoTour);
           setVisibleHotspots(fs.visibleHotspots);
+          setVisibleScreens(fs.visibleScreens || []);
           if (fs.activeZoneIndex !== lastZoneRef.current) {
             lastZoneRef.current = fs.activeZoneIndex;
             audio.setZone(fs.activeZoneIndex);
@@ -98,7 +89,7 @@ export default function App() {
     };
   }, []);
 
-  // Mouse parallax + wheel scroll travel + touch drag
+  // Pointer parallax + wheel scroll travel + touch swipe travel
   useEffect(() => {
     const stage = stageRef.current;
     if (!stage) return;
@@ -114,7 +105,7 @@ export default function App() {
     const onWheel = (e) => {
       if (modalOpen || focusedHotspotId) return;
       e.preventDefault();
-      const step = Math.sign(e.deltaY) * Math.min(0.065, Math.abs(e.deltaY) * 0.00028);
+      const step = Math.sign(e.deltaY) * Math.min(0.055, Math.abs(e.deltaY) * 0.00024);
       engineRef.current?.nudgeProgress(step);
     };
 
@@ -126,7 +117,7 @@ export default function App() {
       if (touchYRef.current === null || e.touches.length !== 1) return;
       const dy = touchYRef.current - e.touches[0].clientY;
       touchYRef.current = e.touches[0].clientY;
-      engineRef.current?.nudgeProgress(dy * 0.0009);
+      engineRef.current?.nudgeProgress(dy * 0.0008);
     };
     const onTouchEnd = () => {
       touchYRef.current = null;
@@ -151,7 +142,7 @@ export default function App() {
     setFocusedHotspotId(null);
     setEditorialExpanded(false);
     engineRef.current?.goToZone(idx);
-    audioRef.current?.playChime(440 + idx * 55);
+    audioRef.current?.playChime(440 + idx * 45);
   }, []);
 
   const handleFocusHotspot = useCallback((id) => {
@@ -186,31 +177,7 @@ export default function App() {
     if (on) audioRef.current?.setZone(lastZoneRef.current);
   }, []);
 
-  const handleSetAiCoreMode = useCallback((mode) => {
-    setAiCoreMode(mode);
-    engineRef.current?.setAiCoreMode(mode);
-    audioRef.current?.playChime(mode === 'training' ? 784 : mode === 'multi-agent' ? 698.5 : 587.3);
-  }, []);
-
-  const handleSetDesignWallMode = useCallback((idx) => {
-    setDesignWallMode(idx);
-    engineRef.current?.setDesignWallMode(idx);
-  }, []);
-
-  const handleSetBlueprintLayer = useCallback((layer) => {
-    setBlueprintLayer(layer);
-    engineRef.current?.setBlueprintLayer(layer);
-  }, []);
-
-  const handleToggleEdgeSurge = useCallback(() => {
-    setEdgeSurge((prev) => {
-      const next = !prev;
-      engineRef.current?.setEdgeSurge(next);
-      return next;
-    });
-  }, []);
-
-  // Global keyboard shortcuts (arrows, 1-6 zones, Space auto-tour, Escape close)
+  // Global keyboard shortcuts (arrows, 1-8 zones, Space auto-tour, Escape close)
   useEffect(() => {
     const onKeyDown = (e) => {
       const tag = e.target?.tagName?.toLowerCase();
@@ -228,10 +195,10 @@ export default function App() {
 
       if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
         e.preventDefault();
-        engineRef.current?.nudgeProgress(0.032);
+        engineRef.current?.nudgeProgress(0.028);
       } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
         e.preventDefault();
-        engineRef.current?.nudgeProgress(-0.032);
+        engineRef.current?.nudgeProgress(-0.028);
       } else if (e.key === ' ') {
         e.preventDefault();
         handleToggleAutoTour();
@@ -253,7 +220,7 @@ export default function App() {
         <div className="webgl-fallback" role="alert">
           <h1>{BRAND.fullName}</h1>
           <p>
-            This interactive 3D experience needs hardware-accelerated WebGL in your browser. {webglError}
+            This interactive walkthrough needs WebGL in your browser. {webglError}
           </p>
           <a className="hud-btn hud-btn-primary" href={`mailto:${BRAND.email}`}>
             Contact {BRAND.email}
@@ -291,19 +258,14 @@ export default function App() {
 
           <HotspotOverlay
             visibleHotspots={visibleHotspots}
+            visibleScreens={visibleScreens}
             focusedHotspotId={focusedHotspotId}
+            hideReticles={editorialExpanded || anyModalOpen}
             onFocusHotspot={handleFocusHotspot}
             onCloseDossier={() => handleFocusHotspot(null)}
-            aiCoreMode={aiCoreMode}
-            onSetAiCoreMode={handleSetAiCoreMode}
-            designWallMode={designWallMode}
-            onSetDesignWallMode={handleSetDesignWallMode}
-            blueprintLayer={blueprintLayer}
-            onSetBlueprintLayer={handleSetBlueprintLayer}
-            edgeSurge={edgeSurge}
-            onToggleEdgeSurge={handleToggleEdgeSurge}
             onOpenProjectBrief={() => {
               setEditorialExpanded(false);
+              setFocusedHotspotId(null);
               setBriefOpen(true);
             }}
             onOpenDemo={handleOpenDemo}
@@ -311,6 +273,7 @@ export default function App() {
 
           <ZoneEditorialOverlay
             activeZoneIndex={activeZoneIndex}
+            isLastZone={activeZoneIndex === ZONES.length - 1}
             hidden={Boolean(focusedHotspotId) || anyModalOpen}
             expanded={editorialExpanded}
             onToggleExpanded={() => setEditorialExpanded((v) => !v)}
@@ -353,7 +316,6 @@ export default function App() {
           <ProjectBriefModal
             open={briefOpen}
             onClose={() => setBriefOpen(false)}
-            onSelectBlueprintLayer={handleSetBlueprintLayer}
           />
         </>
       )}

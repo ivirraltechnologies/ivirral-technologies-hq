@@ -15,10 +15,10 @@ export default function FloorplanMenu({ open, activeZoneIndex, onSelectZone, onC
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="modal-panel">
+      <div className="modal-panel floorplan-modal">
         <div className="modal-header">
           <div>
-            <span className="modal-eyebrow">EXPLORE WHAT WE CAN HELP YOU BUILD</span>
+            <span className="modal-eyebrow">EXPLORE ALL {ZONES.length} CONNECTED SPACES</span>
             <h2 id="floorplan-title" className="modal-title">
               Explore Our Services
             </h2>
@@ -46,28 +46,27 @@ export default function FloorplanMenu({ open, activeZoneIndex, onSelectZone, onC
                 onClose();
               }}
             >
-              <span className="floorplan-code">
-                {zone.code} {activeZoneIndex === idx ? '· CURRENT' : ''}
-              </span>
-              <span className="floorplan-name">{zone.label}</span>
-              <span className="floorplan-elev">{zone.elevation}</span>
+              {zone.image && (
+                <div className="floorplan-thumb">
+                  <img src={zone.image} alt={zone.label} crossOrigin="anonymous" />
+                </div>
+              )}
+              <div className="floorplan-meta">
+                <span className="floorplan-code">
+                  {zone.code} {activeZoneIndex === idx ? '· CURRENT' : ''}
+                </span>
+                <span className="floorplan-name">{zone.label}</span>
+                <span className="floorplan-elev">{zone.elevation}</span>
+              </div>
             </button>
           ))}
         </div>
 
-        <p className="explore-note">Choose an area to move through the experience. Scroll, use the navigation bar, or select any service directly.</p>
+        <p className="explore-note">
+          Select any space to step directly inside. Scroll, use keys 1–{ZONES.length}, or click illuminated displays inside each room for live demos.
+        </p>
 
-        <div
-          style={{
-            marginTop: '1rem',
-            display: 'flex',
-            justifyContent: 'space-between',
-            fontFamily: 'var(--font-mono)',
-            fontSize: '0.62rem',
-            letterSpacing: '0.1em',
-            color: 'var(--ink-muted)',
-          }}
-        >
+        <div className="floorplan-footer">
           <span>{BRAND.tagline.toUpperCase()}</span>
           <span>{BRAND.copyright}</span>
         </div>
