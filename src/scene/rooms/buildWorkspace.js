@@ -92,6 +92,7 @@ export function buildWorkspace(forge, screens) {
     new THREE.MeshBasicMaterial({ map: screens.getTexture('designSystem') })
   );
   designWallScreen.position.set(0, 2.05, 0.085);
+  designWallScreen.userData.demoId = 'ecommerce';
   wallMount.add(designWallScreen);
   group.add(wallMount);
   group.add(forge.createContactShadow(2.8, 0.7, -4.6, 0, -30.5, 0.58));

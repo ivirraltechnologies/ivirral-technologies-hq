@@ -210,6 +210,7 @@ export function buildPavilion(forge, screens) {
       new THREE.MeshBasicMaterial({ map: screens.getTexture('pavilionBoard') })
     );
     pScreen.position.set(0, 2.15, 0.095);
+    pScreen.userData.demoId = 'form';
     pBoard.add(pScreen);
     group.add(pBoard);
     group.add(forge.createContactShadow(2.5, 0.7, -7.6, floorY, -151.2, 0.56));

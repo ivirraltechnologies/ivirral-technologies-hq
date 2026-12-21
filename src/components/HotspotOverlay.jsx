@@ -20,6 +20,7 @@ export default function HotspotOverlay({
   edgeSurge,
   onToggleEdgeSurge,
   onOpenProjectBrief,
+  onOpenDemo,
 }) {
   const activeHotspot = focusedHotspotId
     ? HOTSPOTS.find((h) => h.id === focusedHotspotId)
@@ -76,9 +77,22 @@ export default function HotspotOverlay({
             ))}
           </div>
 
+          {activeHotspot.demoId && onOpenDemo && (
+            <button
+              id="btn-launch-hotspot-demo"
+              type="button"
+              className="hud-btn hud-btn-primary"
+              style={{ width: '100%', justifyContent: 'center', marginBottom: '1rem' }}
+              onClick={() => onOpenDemo(activeHotspot.demoId)}
+            >
+              <span>Launch Interactive Demo</span>
+              <ArrowUpRight size={14} />
+            </button>
+          )}
+
           {activeHotspot.interactiveType === 'neural-core' && (
             <div className="dossier-controls">
-              <span className="dossier-ctrl-label">Interactive AI Workflow Demo</span>
+              <span className="dossier-ctrl-label">Preview AI Use Case</span>
               <div className="mode-btn-row">
                 {AI_CORE_MODES.map((m) => (
                   <button
@@ -93,15 +107,12 @@ export default function HotspotOverlay({
                 ))}
               </div>
               <p className="dossier-live-note">{currentAi.description}</p>
-              <div className="dossier-metric-pair">
-                <span>VISUAL DEMO · ILLUSTRATIVE STATE ONLY</span>
-              </div>
             </div>
           )}
 
           {activeHotspot.interactiveType === 'design-wall' && (
             <div className="dossier-controls">
-              <span className="dossier-ctrl-label">Cycle Interactive Wall Track</span>
+              <span className="dossier-ctrl-label">Preview Wall Track</span>
               <div className="mode-btn-row">
                 {DESIGN_WALL_PROJECTS.map((proj) => (
                   <button
@@ -124,7 +135,7 @@ export default function HotspotOverlay({
 
           {activeHotspot.interactiveType === 'edge-globe' && (
             <div className="dossier-controls">
-              <span className="dossier-ctrl-label">Illustrative Network Routing</span>
+              <span className="dossier-ctrl-label">Global Routing Preview</span>
               <button
                 id="btn-edge-surge"
                 type="button"
@@ -132,17 +143,17 @@ export default function HotspotOverlay({
                 style={{ width: '100%', padding: '0.68rem', marginBottom: '0.6rem' }}
                 onClick={onToggleEdgeSurge}
               >
-                {edgeSurge ? 'Traffic Demo Active — Reset' : 'Simulate a Traffic Pattern'}
+                {edgeSurge ? 'Reset Traffic Preview' : 'Preview Peak Traffic Pattern'}
               </button>
               <p className="dossier-live-note">
-                Explore illustrative routing paths across sample global locations. This is a visual demo, not live network traffic.
+                Shows how connected cloud applications route requests across regions cleanly during traffic spikes.
               </p>
             </div>
           )}
 
           {activeHotspot.interactiveType === 'blueprint-table' && (
             <div className="dossier-controls">
-              <span className="dossier-ctrl-label">Hologram Layer Focus</span>
+              <span className="dossier-ctrl-label">Planning Model Focus</span>
               <div className="mode-btn-row">
                 {BLUEPRINT_LAYERS.map((layer) => (
                   <button
@@ -159,11 +170,11 @@ export default function HotspotOverlay({
               <button
                 id="btn-dossier-brief"
                 type="button"
-                className="hud-btn hud-btn-primary"
+                className="hud-btn"
                 style={{ width: '100%', justifyContent: 'center', marginTop: '0.45rem' }}
                 onClick={onOpenProjectBrief}
               >
-                <span>Open Project Briefing</span>
+                <span>Send Project Enquiry</span>
                 <ArrowUpRight size={14} />
               </button>
             </div>

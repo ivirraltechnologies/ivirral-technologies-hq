@@ -370,6 +370,7 @@ export function buildAtrium(forge, screens) {
     new THREE.MeshBasicMaterial({ map: screens.getTexture('receptionBrand') })
   );
   liveAtriumScreen.position.set(0, 2.3, 0.155);
+  liveAtriumScreen.userData.demoId = 'ecommerce';
   screenMonolith.add(liveAtriumScreen);
   addBox(screenMonolith, 0.55, 0.76, 0.34, titanium, -1.5, 0.38, 0, true);
   addBox(screenMonolith, 0.55, 0.76, 0.34, titanium, 1.5, 0.38, 0, true);

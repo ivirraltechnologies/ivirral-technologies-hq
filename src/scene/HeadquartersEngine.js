@@ -189,6 +189,56 @@ export class HeadquartersEngine {
     // Camera spline choreographer
     this.choreographer = new CameraChoreographer(this.camera);
 
+    // Collect interactive 3D display boards for click-to-open live demos
+    this.interactiveScreens = [];
+    this.scene.traverse((obj) => {
+      if (obj.isMesh && obj.userData?.demoId) {
+        this.interactiveScreens.push(obj);
+      }
+    });
+    this._raycaster = new THREE.Raycaster();
+    this._pointerNdc = new THREE.Vector2();
+    this._pointerDown = null;
+
+    const getHitDemo = (e) => {
+      const rect = this.renderer.domElement.getBoundingClientRect();
+      this._pointerNdc.x = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1;
+      this._pointerNdc.y = -((e.clientY - rect.top) / Math.max(1, rect.height)) * 2 + 1;
+      this._raycaster.setFromCamera(this._pointerNdc, this.camera);
+      const visibleTargets = this.interactiveScreens.filter((m) => {
+        let cur = m;
+        while (cur) {
+          if (!cur.visible) return false;
+          cur = cur.parent;
+        }
+        return true;
+      });
+      const hits = this._raycaster.intersectObjects(visibleTargets, false);
+      return hits.length > 0 ? hits[0].object.userData.demoId : null;
+    };
+
+    this._onCanvasPointerDown = (e) => {
+      this._pointerDown = { x: e.clientX, y: e.clientY };
+    };
+    this._onCanvasPointerMove = (e) => {
+      if (!this.callbacks.onOpenDemo) return;
+      const demoId = getHitDemo(e);
+      this.renderer.domElement.style.cursor = demoId ? 'pointer' : '';
+    };
+    this._onCanvasPointerUp = (e) => {
+      if (!this._pointerDown || !this.callbacks.onOpenDemo) return;
+      const dx = e.clientX - this._pointerDown.x;
+      const dy = e.clientY - this._pointerDown.y;
+      this._pointerDown = null;
+      if (Math.hypot(dx, dy) >= 6) return;
+      const demoId = getHitDemo(e);
+      if (demoId) this.callbacks.onOpenDemo(demoId);
+    };
+
+    this.renderer.domElement.addEventListener('pointerdown', this._onCanvasPointerDown);
+    this.renderer.domElement.addEventListener('pointermove', this._onCanvasPointerMove);
+    this.renderer.domElement.addEventListener('pointerup', this._onCanvasPointerUp);
+
     // Post-processing pipeline (ultra hardware tier only; auto-bypassed on software WebGL)
     if (!this._isSoftwareGL) {
       this._setupPostProcessing(width, height);
@@ -496,6 +546,11 @@ export class HeadquartersEngine {
     if (this.rafId !== null) cancelAnimationFrame(this.rafId);
     if (this._timeoutId !== null) clearTimeout(this._timeoutId);
     window.removeEventListener('resize', this._onResize);
+    if (this.renderer?.domElement) {
+      this.renderer.domElement.removeEventListener('pointerdown', this._onCanvasPointerDown);
+      this.renderer.domElement.removeEventListener('pointermove', this._onCanvasPointerMove);
+      this.renderer.domElement.removeEventListener('pointerup', this._onCanvasPointerUp);
+    }
     document.documentElement.classList.remove('is-software-gl');
     if (window.__IVIRRAL_ENGINE__) delete window.__IVIRRAL_ENGINE__;
 

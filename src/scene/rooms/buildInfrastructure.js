@@ -289,11 +289,13 @@ export function buildInfrastructure(forge, screens) {
   const mpLeft = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.08), metricPanelMat);
   mpLeft.position.set(-3.1, 2.3, -117.2);
   mpLeft.rotation.y = 0.55;
+  mpLeft.userData.demoId = 'cloud-console';
   group.add(mpLeft);
 
   const mpRight = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.08), metricPanelMat);
   mpRight.position.set(2.9, 2.3, -121.8);
   mpRight.rotation.y = -0.58;
+  mpRight.userData.demoId = 'cloud-console';
   group.add(mpRight);
 
   // --- PORTAL WALL INTO ZONE 06 EXECUTIVE SKY PAVILION (z = -130) ---

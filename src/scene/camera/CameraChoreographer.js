@@ -7,7 +7,7 @@ export class CameraChoreographer {
 
     // 24 architectural camera waypoints opening on full exterior campus -> all 6 connected rooms
     const posPoints = [
-      new THREE.Vector3(10.5, 8.8, 49.0),   // 00: Wide elevated establishing view of full building & campus (stopT = 0.0)
+      new THREE.Vector3(6.5, 8.6, 51.0),    // 00: Centered elevated showcase of full 60m building & campus (stopT = 0.0)
       new THREE.Vector3(4.6, 4.6, 30.0),    // 01: Gliding down landscaped arrival promenade past monument pylon
       new THREE.Vector3(0.8, 2.5, 13.0),    // 02: Approaching reflecting pools as glass doors slide open
       new THREE.Vector3(0.5, 2.55, -1.8),   // 03: Entering double-height Atrium framing reception & orbital core
@@ -34,7 +34,7 @@ export class CameraChoreographer {
     ];
 
     const lookPoints = [
-      new THREE.Vector3(-5.0, 7.6, 0.0),    // 00: Frame entire 60m building in center-right (leaves lower-left card clear)
+      new THREE.Vector3(0.0, 8.2, 0.0),     // 00: Full symmetrical building showcase across unobstructed viewport
       new THREE.Vector3(-1.4, 5.2, 0.0),
       new THREE.Vector3(-0.4, 3.0, -3.5),
       new THREE.Vector3(-0.8, 3.2, -9.5),

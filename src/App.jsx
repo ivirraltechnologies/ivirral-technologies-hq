@@ -9,6 +9,7 @@ import TimelineScrubber from './components/TimelineScrubber.jsx';
 import HotspotOverlay from './components/HotspotOverlay.jsx';
 import ProjectBriefModal from './components/ProjectBriefModal.jsx';
 import FloorplanMenu from './components/FloorplanMenu.jsx';
+import InteractiveDemoModal from './components/InteractiveDemoModal.jsx';
 
 export default function App() {
   const stageRef = useRef(null);
@@ -30,12 +31,22 @@ export default function App() {
   const [lightingMode, setLightingMode] = useState('golden');
   const [audioEnabled, setAudioEnabled] = useState(false);
   const [focusedHotspotId, setFocusedHotspotId] = useState(null);
+  const [editorialExpanded, setEditorialExpanded] = useState(false);
+  const [activeDemoId, setActiveDemoId] = useState(null);
   const [aiCoreMode, setAiCoreMode] = useState('inference');
   const [designWallMode, setDesignWallMode] = useState(0);
   const [blueprintLayer, setBlueprintLayer] = useState('architecture');
   const [edgeSurge, setEdgeSurge] = useState(false);
   const [briefOpen, setBriefOpen] = useState(false);
   const [floorplanOpen, setFloorplanOpen] = useState(false);
+
+  const handleOpenDemo = useCallback((demoId) => {
+    setEditorialExpanded(false);
+    setFloorplanOpen(false);
+    setBriefOpen(false);
+    setActiveDemoId(demoId);
+    audioRef.current?.playChime(587.33);
+  }, []);
 
   // Initialize Three.js WebGL Engine & Spatial Audio (StrictMode-safe cleanup)
   useEffect(() => {
@@ -54,6 +65,13 @@ export default function App() {
         onReady: () => {
           setTimeout(() => setReady(true), 260);
         },
+        onOpenDemo: (demoId) => {
+          setEditorialExpanded(false);
+          setFloorplanOpen(false);
+          setBriefOpen(false);
+          setActiveDemoId(demoId);
+          audio.playChime(587.33);
+        },
         onFrameState: (fs) => {
           setProgress(fs.progress);
           setActiveZoneIndex(fs.activeZoneIndex);
@@ -67,7 +85,7 @@ export default function App() {
       });
       engineRef.current = engine;
     } catch (err) {
-      console.error('Failed to initialize WebGL headquarters:', err);
+      console.error('Failed to initialize WebGL experience:', err);
       setWebglError(err?.message || 'WebGL is unavailable in this browser environment.');
       setReady(true);
     }
@@ -91,9 +109,10 @@ export default function App() {
       engineRef.current?.setMouse(nx, ny);
     };
 
+    const modalOpen = briefOpen || floorplanOpen || Boolean(activeDemoId);
+
     const onWheel = (e) => {
-      if (briefOpen || floorplanOpen) return;
-      if (focusedHotspotId) return;
+      if (modalOpen || focusedHotspotId) return;
       e.preventDefault();
       const step = Math.sign(e.deltaY) * Math.min(0.065, Math.abs(e.deltaY) * 0.00028);
       engineRef.current?.nudgeProgress(step);
@@ -103,7 +122,7 @@ export default function App() {
       if (e.touches.length === 1) touchYRef.current = e.touches[0].clientY;
     };
     const onTouchMove = (e) => {
-      if (briefOpen || floorplanOpen || focusedHotspotId) return;
+      if (modalOpen || focusedHotspotId) return;
       if (touchYRef.current === null || e.touches.length !== 1) return;
       const dy = touchYRef.current - e.touches[0].clientY;
       touchYRef.current = e.touches[0].clientY;
@@ -126,16 +145,18 @@ export default function App() {
       stage.removeEventListener('touchmove', onTouchMove);
       stage.removeEventListener('touchend', onTouchEnd);
     };
-  }, [briefOpen, floorplanOpen, focusedHotspotId]);
+  }, [briefOpen, floorplanOpen, activeDemoId, focusedHotspotId]);
 
   const handleSelectZone = useCallback((idx) => {
     setFocusedHotspotId(null);
+    setEditorialExpanded(false);
     engineRef.current?.goToZone(idx);
     audioRef.current?.playChime(440 + idx * 55);
   }, []);
 
   const handleFocusHotspot = useCallback((id) => {
     setFocusedHotspotId(id);
+    if (id) setEditorialExpanded(false);
     engineRef.current?.focusHotspot(id);
     if (id) audioRef.current?.playChime(659.25);
   }, []);
@@ -151,6 +172,7 @@ export default function App() {
 
   const handleToggleAutoTour = useCallback(() => {
     setFocusedHotspotId(null);
+    setEditorialExpanded(false);
     setAutoTour((prev) => {
       const next = !prev;
       engineRef.current?.setAutoTour(next);
@@ -195,12 +217,14 @@ export default function App() {
       if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
 
       if (e.key === 'Escape') {
-        if (briefOpen) setBriefOpen(false);
+        if (activeDemoId) setActiveDemoId(null);
+        else if (briefOpen) setBriefOpen(false);
         else if (floorplanOpen) setFloorplanOpen(false);
         else if (focusedHotspotId) handleFocusHotspot(null);
+        else if (editorialExpanded) setEditorialExpanded(false);
         return;
       }
-      if (briefOpen || floorplanOpen) return;
+      if (briefOpen || floorplanOpen || activeDemoId) return;
 
       if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
         e.preventDefault();
@@ -217,7 +241,9 @@ export default function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [briefOpen, floorplanOpen, focusedHotspotId, handleFocusHotspot, handleSelectZone, handleToggleAutoTour]);
+  }, [activeDemoId, briefOpen, floorplanOpen, editorialExpanded, focusedHotspotId, handleFocusHotspot, handleSelectZone, handleToggleAutoTour]);
+
+  const anyModalOpen = briefOpen || floorplanOpen || Boolean(activeDemoId);
 
   return (
     <main className="experience-root" id="top">
@@ -246,10 +272,19 @@ export default function App() {
             onToggleAutoTour={handleToggleAutoTour}
             audioEnabled={audioEnabled}
             onToggleAudio={handleToggleAudio}
-            onOpenFloorplan={() => setFloorplanOpen(true)}
-            onOpenProjectBrief={() => setBriefOpen(true)}
+            onOpenFloorplan={() => {
+              setEditorialExpanded(false);
+              setFloorplanOpen(true);
+            }}
+            onOpenDemos={() => handleOpenDemo(ZONES[activeZoneIndex]?.defaultDemoId || 'dashboard')}
+            onOpenProjectBrief={() => {
+              setEditorialExpanded(false);
+              setBriefOpen(true);
+            }}
             onResetHome={() => {
               setFocusedHotspotId(null);
+              setEditorialExpanded(false);
+              setActiveDemoId(null);
               engineRef.current?.setProgress(0);
             }}
           />
@@ -267,14 +302,24 @@ export default function App() {
             onSetBlueprintLayer={handleSetBlueprintLayer}
             edgeSurge={edgeSurge}
             onToggleEdgeSurge={handleToggleEdgeSurge}
-            onOpenProjectBrief={() => setBriefOpen(true)}
+            onOpenProjectBrief={() => {
+              setEditorialExpanded(false);
+              setBriefOpen(true);
+            }}
+            onOpenDemo={handleOpenDemo}
           />
 
           <ZoneEditorialOverlay
             activeZoneIndex={activeZoneIndex}
-            hidden={Boolean(focusedHotspotId) || briefOpen || floorplanOpen}
+            hidden={Boolean(focusedHotspotId) || anyModalOpen}
+            expanded={editorialExpanded}
+            onToggleExpanded={() => setEditorialExpanded((v) => !v)}
             onEnterNext={handleSelectZone}
-            onOpenProjectBrief={() => setBriefOpen(true)}
+            onOpenProjectBrief={() => {
+              setEditorialExpanded(false);
+              setBriefOpen(true);
+            }}
+            onOpenDemo={handleOpenDemo}
           />
 
           <TimelineScrubber
@@ -282,6 +327,7 @@ export default function App() {
             activeZoneIndex={activeZoneIndex}
             onScrub={(t) => {
               setFocusedHotspotId(null);
+              setEditorialExpanded(false);
               engineRef.current?.setProgress(t);
             }}
             onSelectZone={handleSelectZone}
@@ -292,6 +338,16 @@ export default function App() {
             activeZoneIndex={activeZoneIndex}
             onSelectZone={handleSelectZone}
             onClose={() => setFloorplanOpen(false)}
+          />
+
+          <InteractiveDemoModal
+            activeDemoId={activeDemoId}
+            onChangeDemo={setActiveDemoId}
+            onClose={() => setActiveDemoId(null)}
+            onContinueToBrief={() => {
+              setActiveDemoId(null);
+              setBriefOpen(true);
+            }}
           />
 
           <ProjectBriefModal

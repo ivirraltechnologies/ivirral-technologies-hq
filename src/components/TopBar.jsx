@@ -1,5 +1,6 @@
 import {
   Map,
+  MonitorPlay,
   Sun,
   Sunset,
   Moon,
@@ -19,6 +20,7 @@ export default function TopBar({
   audioEnabled,
   onToggleAudio,
   onOpenFloorplan,
+  onOpenDemos,
   onOpenProjectBrief,
   onResetHome,
 }) {
@@ -55,6 +57,17 @@ export default function TopBar({
         >
           <Map size={14} />
           <span className="hud-btn-label">Explore</span>
+        </button>
+
+        <button
+          id="btn-live-demos"
+          type="button"
+          className="hud-btn"
+          onClick={onOpenDemos}
+          aria-label="Open interactive UI demos"
+        >
+          <MonitorPlay size={14} />
+          <span className="hud-btn-label">Demos</span>
         </button>
 
         <button

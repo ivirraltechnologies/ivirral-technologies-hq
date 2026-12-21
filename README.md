@@ -21,7 +21,14 @@ An immersive, continuous real-time 3D web experience for **IVIRRAL TECHNOLOGIES*
 
 - **Continuous One-Shot Camera Choreography**: Two 24-point centripetal Catmull-Rom splines (`CameraChoreographer.js`) opening on an elevated wide establishing shot (`z = 49`) framing the entire building and campus infrastructure, smoothly transitioning through all six connected spaces.
 - **Procedural PBR Material Forge (`MaterialForge.js`)**: Paired diffuse, roughness, and bump maps synthesized procedurally on canvas with zero heavy external texture downloads.
-- **Room-Specific Business Boards (`ScreenForge.js`)**: Seven staggered round-robin canvas displays covering service overviews, client-value highlights, website/e-commerce layouts, custom software checklists, connected operations flows, illustrative AI use-cases, launch readiness checklists, and project onboarding steps.
+- **Interactive Capability Demo Studio (`InteractiveDemoModal.jsx`)**: Six live, working client-facing UI demos accessible via the topbar **Demos** button, the compact room bar, any hotspot dossier, or by **clicking directly on the 3D display boards** inside each room:
+  - **Operations Dashboard**: Date-range switching, animated KPIs and bar chart, live search/status filter, click-to-cycle status badges, and inline record creation.
+  - **Role-Based Login Portal**: Sign In / Create Account / Magic Link tabs, 1-click role presets, password visibility toggle, and unlocked portal view.
+  - **Multi-Step Smart Scope Form**: 3-step guided builder with industry chips, team-size slider, capability cards, validation, summary receipt, and direct handoff to project enquiry.
+  - **E-Commerce Storefront**: Category/search filters, interactive color swatch pickers, live cart quantity controls, shipping calculation, and demo express checkout.
+  - **AI Assistant & Workflow Runner**: Streaming token-by-token answers plus a 5-step toggleable business automation runner.
+  - **Cloud Deployment Console**: Environment & backup schedule switchers with an animated 5-stage release pipeline and scrolling terminal log.
+- **Unobstructed Opening View & Collapsible Panel (`ZoneEditorialOverlay.jsx`)**: Opens with a sleek compact lower-left cinema bar (`Details` toggle, `Live Demo`, `Enter →`) leaving the full exterior building unobstructed until expanded.
 - **HDRI Sky & Adaptive Shadows (`LightingRig.js`)**: Lazily baked equirectangular sky domes transformed via `PMREMGenerator` for **Golden Hour**, **Architectural Noon**, and **Midnight Studio** lighting presets plus a camera-tracking shadow frustum widened for the exterior facade.
 - **Cinematic Post-Processing & Adaptive Fallback (`HeadquartersEngine.js`)**:
   - **Ultra Tier (Hardware GPUs)**: 4× MSAA `HalfFloat` `EffectComposer`, `UnrealBloomPass`, custom `CinemaGradeShader`, `OutputPass`, `2048×2048` `PCFSoftShadowMap`, capped 2× DPR.
@@ -35,16 +42,10 @@ An immersive, continuous real-time 3D web experience for **IVIRRAL TECHNOLOGIES*
 ## Controls & Shortcuts
 
 - **Scroll / Trackpad / Touch Drag**: Glide forward or backward along the architectural spline.
+- **Click 3D Display Boards**: Hover and click any screen mounted inside the rooms to open its matching live UI demo directly.
 - **Timeline Scrubber**: Click any space (`01 Welcome` – `06 Contact`) or drag the progress rail directly.
-- **Interactive Reticles**: Click floating markers in any space for IT-service dossiers and interactive demos:
-  - **Welcome → `About Ivirral` / `How We Work`**: Company overview and discovery-to-launch process.
-  - **Digital Experiences → `Web & UX Services` / `UI Design Process`**: Cycle live Business Websites, E-Commerce & UX, and Client Priorities wall tracks.
-  - **Software Development → `Custom Web Apps` / `APIs & Integrations`**: Tailored portals, dashboards, and system connectivity details.
-  - **AI & Automation → `AI Workflows` / `Process Automation`**: Toggle illustrative `Assistants`, `Workflows`, and `Data Prep` visual demos.
-  - **Cloud & Support → `Cloud & Deployment` / `Support & Care`**: Toggle illustrative network routing demo and inspect ongoing care scope.
-  - **Let’s Work Together → `Project Planning` / `Direct Engineering`**: Switch planning model layers or open the validated project enquiry modal.
-- **Top Bar**: `Explore` services menu, `Golden / Daylight / Midnight` lighting switcher, `Tour` auto-cruise, spatial audio toggle, and `Discuss a Project`.
-- **Keyboard Shortcuts**: `Arrow Keys` step along the spline, `1`–`6` jump to spaces, `Space` toggles Auto-Tour, `Esc` closes focused dossiers or modals.
+- **Top Bar**: `Explore` services menu, `Demos` studio launcher, `Golden / Daylight / Midnight` lighting switcher, `Tour` auto-cruise, spatial audio toggle, and `Discuss a Project`.
+- **Keyboard Shortcuts**: `Arrow Keys` step along the spline, `1`–`6` jump to spaces, `Space` toggles Auto-Tour, `Esc` closes modals/dossiers or collapses the details panel.
 
 ---
 

@@ -242,6 +242,7 @@ export function buildAILab(forge, screens) {
     const panel = new THREE.Mesh(new THREE.PlaneGeometry(1.85, 1.05), holoMat);
     panel.position.set(hx, hy, hz);
     panel.rotation.y = ry;
+    panel.userData.demoId = 'ai-playground';
     group.add(panel);
     // Thin titanium suspension frame edge
     const bar = addBox(group, 1.88, 0.03, 0.03, titanium, hx, hy - 0.54, hz, false);

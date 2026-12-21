@@ -37,6 +37,7 @@ function buildEngineerBay(parent, forge, screens, x, z, rotY) {
     });
     const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.86, 0.46), scrMat);
     scr.position.set(0, 0, 0.022);
+    scr.userData.demoId = i === 0 ? 'login' : 'dashboard';
     mon.add(scr);
     // Stand neck
     addBox(mon, 0.06, 0.24, 0.04, titanium, 0, -0.34, -0.02, false);
@@ -152,6 +153,7 @@ export function buildStudio(forge, screens) {
   );
   spatial.position.set(0.62, 1.56, -0.05);
   spatial.rotation.y = -0.2;
+  spatial.userData.demoId = 'dashboard';
   plinth.add(spatial);
 
   group.add(plinth);
@@ -187,6 +189,7 @@ export function buildStudio(forge, screens) {
     new THREE.MeshBasicMaterial({ map: screens.getTexture('sprintBoard') })
   );
   sprintWall.position.set(7.6, 2.3, -67.3);
+  sprintWall.userData.demoId = 'dashboard';
   group.add(sprintWall);
 
   // Subtle floor illumination strip inside sprint room
