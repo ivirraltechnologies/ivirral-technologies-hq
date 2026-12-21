@@ -357,7 +357,7 @@ function LoginPortalDemo() {
   const [authTab, setAuthTab] = useState('signin');
   const [role, setRole] = useState(ROLE_PRESETS[0]);
   const [email, setEmail] = useState(ROLE_PRESETS[0].email);
-  const [password, setPassword] = useState('••••••••••••');
+  const [password, setPassword] = useState('demo-secure-pass');
   const [showPw, setShowPw] = useState(false);
   const [msg, setMsg] = useState('');
   const [signedInUser, setSignedInUser] = useState(null);

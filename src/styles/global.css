@@ -28,6 +28,11 @@ select {
   color: inherit;
 }
 
+select option {
+  background-color: #0b121e;
+  color: #f4f1ea;
+}
+
 button {
   background: none;
   border: none;
@@ -38,7 +43,8 @@ button {
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
-textarea:focus-visible {
+textarea:focus-visible,
+select:focus-visible {
   outline: 1.5px solid var(--accent-amber);
   outline-offset: 3px;
 }

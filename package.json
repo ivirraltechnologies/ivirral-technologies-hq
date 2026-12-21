@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Photorealistic cinematic 3D interactive architectural headquarters for Ivirral Technologies.",
+  "description": "Photorealistic cinematic 3D interactive web experience for Ivirral Technologies.",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5173",
     "build": "vite build",

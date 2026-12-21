@@ -178,6 +178,7 @@ export function buildWorkspace(forge, screens) {
       new THREE.MeshBasicMaterial({ map: screens.getTexture('designSystem') })
     );
     scr.position.set(mx, 3.62, -32.42);
+    scr.userData.demoId = 'ecommerce';
     group.add(scr);
     buildChair(group, forge, mx, 2.4, -31.35, Math.PI, 'charcoalFabric');
   });

@@ -8,18 +8,18 @@ An immersive, continuous real-time 3D web experience for **IVIRRAL TECHNOLOGIES*
 
 | Zone | Space | Focus | Highlights |
 | --- | --- | --- | --- |
-| **01** | **Welcome to Ivirral** | `COMPANY OVERVIEW` | Full multi-story exterior building with illuminated rooftop **IVIRRAL TECHNOLOGIES** signage, 3-story flanking wings with bronze louver fins & solar canopies, arrival driveway, bollards, reflecting pools, monument pylon, sliding glass doors, and reception overview board. |
-| **02** | **Digital Experiences** | `DESIGN & DIGITAL` | Fluted white oak ceiling slats, living moss wall, cantilevered mezzanine, and interactive **Web & UX Wall** (Business Websites, E-Commerce & UX, Client Experience Highlights). |
-| **03** | **Software Development** | `CUSTOM SOFTWARE` | Custom web apps capabilities & delivery checklist monitors, Connected Business Operations system-flow boards, prototype plinth, and sprint room. |
-| **04** | **AI & Automation** | `INTELLIGENT WORKFLOWS` | Octagonal dome housing an interactive **AI Workflows** visual demo (`Assistants`, `Workflows`, `Data Prep`) with room-specific use-case boards clearly labeled as illustrative demos. |
-| **05** | **Cloud & Support** | `DEPLOYMENT & CARE` | Glass skywalk above fiber-optic conduits, server gallery, **Launch Readiness & Ongoing Care** boards, and illustrative concept routing map. |
-| **06** | **Let’s Work Together** | `START A CONVERSATION` | Ascending gallery ramp opening onto a 270° panoramic glass pavilion with a project planning model, freestanding **How We Start Your Project & Direct Contact** board, and validated email enquiry modal. |
+| **01** | **Welcome to Ivirral** | `COMPANY OVERVIEW` | Full multi-story exterior building with illuminated rooftop **IVIRRAL TECHNOLOGIES** signage, 3-story flanking wings with bronze louver fins & solar canopies, arrival driveway, bollards, reflecting pools, monument pylon, sliding glass doors, and clickable reception UI showcase boards. |
+| **02** | **Digital Experiences** | `DESIGN & DIGITAL` | Fluted white oak ceiling slats, living moss wall, cantilevered mezzanine, and clickable **Web & Storefront Preview Wall** and mezzanine monitors opening the interactive **E-Commerce Storefront** demo. |
+| **03** | **Software Development** | `CUSTOM SOFTWARE` | Clickable dual engineer bay monitors, prototype plinth laptop & spatial slab, and sprint room wall previewing the **Login Portal**, **Smart Form**, and **Operations Dashboard** demos. |
+| **04** | **AI & Automation** | `INTELLIGENT WORKFLOWS` | Octagonal dome housing an interactive **AI Workflows** visual demo (`Assistants`, `Workflows`, `Data Prep`) surrounded by four clickable **AI Assistant & Workflow Runner** preview panels. |
+| **05** | **Cloud & Support** | `DEPLOYMENT & CARE` | Glass skywalk above fiber-optic conduits, server gallery, clickable **Cloud Deploy Console** preview panels, and illustrative concept routing map. |
+| **06** | **Let’s Work Together** | `START A CONVERSATION` | Ascending gallery ramp opening onto a 270° panoramic glass pavilion with a project planning model, freestanding clickable **Project Scope Builder** board, and validated email enquiry modal. |
 
 ---
 
 ## Rendering & Architecture Highlights
 
-- **Continuous One-Shot Camera Choreography**: Two 24-point centripetal Catmull-Rom splines (`CameraChoreographer.js`) opening on an elevated wide establishing shot (`z = 49`) framing the entire building and campus infrastructure, smoothly transitioning through all six connected spaces.
+- **Continuous One-Shot Camera Choreography**: Two 24-point centripetal Catmull-Rom splines (`CameraChoreographer.js`) opening on an elevated wide establishing shot (`z = 51`) framing the entire building and campus infrastructure, smoothly transitioning through all six connected spaces.
 - **Procedural PBR Material Forge (`MaterialForge.js`)**: Paired diffuse, roughness, and bump maps synthesized procedurally on canvas with zero heavy external texture downloads.
 - **Interactive Capability Demo Studio (`InteractiveDemoModal.jsx`)**: Six live, working client-facing UI demos accessible via the topbar **Demos** button, the compact room bar, any hotspot dossier, or by **clicking directly on the 3D display boards** inside each room:
   - **Operations Dashboard**: Date-range switching, animated KPIs and bar chart, live search/status filter, click-to-cycle status badges, and inline record creation.
@@ -84,5 +84,5 @@ npm run preview
 
 ## Contact
 
-**IVIRRAL TECHNOLOGIES** — *Technology that moves business forward.*  
-`ivirraltechnologies@gmail.com`
+**IVIRRAL TECHNOLOGIES** — *Practical technology. Thoughtful engineering. Built around your business.*  
+`ivirraltechnologies@gmail.com` · Instagram [@ivirraltechnologies](https://www.instagram.com/ivirraltechnologies)

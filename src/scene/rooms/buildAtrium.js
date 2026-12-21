@@ -355,6 +355,7 @@ export function buildAtrium(forge, screens) {
   );
   deskScreen.position.set(-0.5, 1.32, -0.245);
   deskScreen.rotation.y = Math.PI;
+  deskScreen.userData.demoId = 'ecommerce';
   deskGroup.add(deskScreen);
   group.add(deskGroup);
   group.add(forge.createContactShadow(2.7, 1.0, -5.4, 0, -6.4, 0.65));

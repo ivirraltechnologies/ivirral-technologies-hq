@@ -85,7 +85,7 @@ export class HeadquartersEngine {
       blueprintLayer: 'architecture',
       edgeSurge: false,
       quality: 'ultra',
-      cameraZ: 16.5,
+      cameraZ: 51.0,
     };
 
     // FPS tracking

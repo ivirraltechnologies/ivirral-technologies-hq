@@ -138,6 +138,7 @@ export function buildStudio(forge, screens) {
     new THREE.MeshBasicMaterial({ map: screens.getTexture('designSystem') })
   );
   lapScr.position.set(0, 0.2, 0.013);
+  lapScr.userData.demoId = 'ecommerce';
   lid.add(lapScr);
   laptop.add(lid);
   plinth.add(laptop);
